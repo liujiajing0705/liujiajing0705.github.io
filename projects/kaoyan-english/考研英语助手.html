@@ -472,6 +472,26 @@ const WORD_BANK = [
   {word:"guarantee",phonetic:"/ˌɡærənˈtiː/",meaning:"n./v. 保证；担保",example:"We <span class='highlight'>guarantee</span> the quality of our products.",exampleCn:"我们保证产品的质量。",tip:"guar(守护)+antee → 守护承诺 → 保证"},
 ];
 
+// 外部词库合并函数（在 words_extra.js 加载后调用）
+function mergeExtraWords(){
+  if(typeof EXTRA_WORDS === 'undefined' || !EXTRA_WORDS) return;
+  const existingWords = new Set(WORD_BANK.map(w => w.word.toLowerCase()));
+  let added = 0;
+  EXTRA_WORDS.forEach(e => {
+    if(!existingWords.has(e.w.toLowerCase())){
+      WORD_BANK.push({
+        word: e.w,
+        phonetic: '',
+        meaning: e.m || '',
+        example: e.e || '',
+        exampleCn: e.c || '',
+        tip: e.t || ''
+      });
+      added++;
+    }
+  });
+}
+
 // ===== Essay Templates =====
 const ESSAY_TEMPLATES = {
   "建议信": {
@@ -1527,6 +1547,14 @@ setTimeout(()=>{
     showToast(`📖 你有 ${overdueCount} 个词汇需要复习，点击「复习提醒」查看`);
   }
 }, 1500);
+</script>
+<script src="words_extra.js"></script>
+<script>
+mergeExtraWords();
+document.getElementById('todayDisplay').textContent =
+  `${new Date().getFullYear()}年${new Date().getMonth()+1}月${new Date().getDate()}日 星期${['日','一','二','三','四','五','六'][new Date().getDay()]} · 共${WORD_BANK.length}个词汇 · ${Object.keys(ESSAY_TEMPLATES).length}篇作文模板`;
+updateStats();
+renderVocab();
 </script>
 </body>
 </html>
