@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研英语助手 - 词汇·作文·复习</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f0f2f5;--card:#fff;--text:#1a1a2e;--text2:#6b7280;
+  --border:#e5e7eb;--primary:#6366f1;--primary-d:#4f46e5;--primary-l:#e0e7ff;
+  --green:#10b981;--green-bg:#d1fae5;--orange:#f59e0b;--orange-bg:#fef3c7;
+  --red:#ef4444;--red-bg:#fee2e2;--blue:#3b82f6;--blue-bg:#dbeafe;
+  --purple:#8b5cf6;--purple-bg:#ede9fe;--gray:#6b7280;--gray-bg:#f3f4f6;
+  --shadow:0 1px 3px rgba(0,0,0,.1);--shadow-md:0 4px 6px rgba(0,0,0,.07);
+  --radius:10px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.app{max-width:1200px;margin:0 auto;padding:16px;}
+
+/* Header */
+.header{background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);color:#fff;border-radius:16px;padding:24px 28px;margin-bottom:16px;box-shadow:0 4px 20px rgba(99,102,241,.25);}
+.header h1{font-size:22px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.header .subtitle{font-size:13px;opacity:.85;margin-top:4px;}
+.header-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.header-actions{display:flex;gap:8px;}
+.btn{padding:8px 16px;border:none;border-radius:8px;font-size:13px;cursor:pointer;transition:.2s;font-weight:500;display:inline-flex;align-items:center;gap:6px;}
+.btn-white{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);}
+.btn-white:hover{background:rgba(255,255,255,.35);}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-d);}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);}
+.btn-success{background:var(--green);color:#fff;}
+.btn-danger{background:var(--red);color:#fff;}
+.btn-sm{padding:5px 12px;font-size:12px;border-radius:6px;}
+.btn-icon{padding:6px 8px;border-radius:6px;background:transparent;border:none;cursor:pointer;color:var(--text2);transition:.2s;}
+.btn-icon:hover{background:var(--gray-bg);color:var(--text);}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px;}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;transition:.2s;}
+.stat-card:hover{box-shadow:var(--shadow-md);}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.stat-info .num{font-size:22px;font-weight:700;line-height:1;}
+.stat-info .label{font-size:11px;color:var(--text2);margin-top:3px;}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:5px;box-shadow:var(--shadow);margin-bottom:16px;}
+.tab{flex:1;padding:10px 16px;border:none;background:transparent;cursor:pointer;font-size:14px;font-weight:500;border-radius:8px;transition:.2s;color:var(--text2);}
+.tab.active{background:var(--primary);color:#fff;}
+.tab:hover:not(.active){background:var(--gray-bg);}
+
+/* Tab Content */
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px;}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
+.card-title{font-size:16px;font-weight:600;}
+
+/* Word Card */
+.word-card{background:var(--card);border-radius:16px;padding:28px;box-shadow:var(--shadow-md);margin-bottom:16px;position:relative;overflow:hidden;}
+.word-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--purple));}
+.word-day-badge{position:absolute;top:16px;right:16px;background:var(--primary-l);color:var(--primary);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;}
+.word-english{font-size:32px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.word-phonetic{font-size:16px;color:var(--text2);font-style:italic;margin-bottom:12px;}
+.word-meaning{font-size:18px;color:var(--primary);font-weight:600;margin-bottom:14px;}
+.word-example{background:var(--gray-bg);border-radius:8px;padding:14px;margin-bottom:14px;font-size:14px;line-height:1.7;color:var(--text);}
+.word-example .highlight{background:#fff088;padding:1px 4px;border-radius:3px;font-weight:600;}
+.word-tip{display:flex;align-items:flex-start;gap:8px;padding:10px 14px;background:var(--blue-bg);border-radius:8px;font-size:13px;color:var(--blue);}
+.word-tip .icon{flex-shrink:0;font-size:16px;}
+.word-example-cn{padding:8px 14px;margin-bottom:10px;background:var(--green-bg);border-radius:8px;font-size:14px;color:var(--green);line-height:1.7;}
+.word-actions{display:flex;gap:10px;margin-top:18px;}
+.word-btn{flex:1;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.word-btn .label{font-size:12px;font-weight:400;opacity:.8;}
+.word-btn-known{background:var(--green-bg);color:var(--green);}
+.word-btn-known:hover{background:var(--green);color:#fff;}
+.word-btn-fuzzy{background:var(--orange-bg);color:var(--orange);}
+.word-btn-fuzzy:hover{background:var(--orange);color:#fff;}
+.word-btn-unknown{background:var(--red-bg);color:var(--red);}
+.word-btn-unknown:hover{background:var(--red);color:#fff;}
+
+.word-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;}
+.word-progress{display:flex;gap:4px;flex-wrap:wrap;}
+.word-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;cursor:pointer;transition:.2s;border:2px solid transparent;}
+.word-dot.current{background:var(--primary);color:#fff;}
+.word-dot.done{background:var(--green);color:#fff;}
+.word-dot.fuzzy{background:var(--orange);color:#fff;}
+.word-dot.unknown{background:var(--red);color:#fff;}
+.word-dot.pending{background:var(--gray-bg);color:var(--text2);}
+
+/* Essay Template */
+.essay-type-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.essay-type-tab{padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:.2s;border:2px solid var(--border);background:transparent;}
+.essay-type-tab.active{border-color:var(--primary);background:var(--primary-l);color:var(--primary);}
+.essay-type-tab:hover:not(.active){border-color:var(--purple);color:var(--purple);}
+
+.essay-content{background:var(--card);border-radius:12px;padding:24px;box-shadow:var(--shadow);margin-bottom:16px;}
+.essay-title{font-size:18px;font-weight:700;margin-bottom:16px;color:var(--text);}
+.essay-text{font-size:15px;line-height:2;color:var(--text);white-space:pre-wrap;}
+.essay-text .key{background:#fff088;padding:1px 4px;border-radius:3px;font-weight:600;color:var(--text);}
+.essay-text .key-prompt{background:var(--purple-bg);color:var(--purple);padding:1px 4px;border-radius:3px;font-weight:700;}
+
+.essay-translation{background:var(--gray-bg);border-radius:8px;padding:16px;margin-top:16px;}
+.essay-translation h4{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--text);}
+.essay-translation-list{font-size:13px;line-height:1.8;}
+.essay-translation-list .phrase{color:var(--primary);font-weight:600;}
+
+.essay-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+
+/* Recite Mode */
+.recite-mode .essay-text{color:transparent;text-shadow:none;user-select:none;}
+.recite-mode .essay-text .key-prompt{color:var(--purple);background:var(--purple-bg);}
+.recite-mode .essay-text .key{color:transparent;background:var(--gray-bg);}
+.recite-input{width:100%;padding:12px;border:2px dashed var(--primary);border-radius:8px;font-size:14px;outline:none;font-family:inherit;line-height:2;min-height:200px;resize:vertical;margin-top:12px;}
+
+/* Review */
+.review-section{margin-bottom:16px;}
+.review-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.review-list{display:flex;flex-direction:column;gap:8px;}
+.review-item{background:var(--card);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;border-left:4px solid transparent;transition:.2s;}
+.review-item:hover{box-shadow:var(--shadow-md);}
+.review-item.overdue{border-left-color:var(--red);background:#fff5f5;}
+.review-item.due-today{border-left-color:var(--orange);}
+.review-item.completed{border-left-color:var(--green);opacity:.6;}
+.review-item .info{flex:1;}
+.review-item .title{font-size:14px;font-weight:500;}
+.review-item .meta{font-size:12px;color:var(--text2);margin-top:2px;}
+.review-item .meta .badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;margin-right:4px;}
+.badge-word{background:var(--blue-bg);color:var(--blue);}
+.badge-essay{background:var(--purple-bg);color:var(--purple);}
+.badge-overdue{background:var(--red-bg);color:var(--red);}
+.badge-today{background:var(--orange-bg);color:var(--orange);}
+
+/* Progress Bar */
+.progress-bar{height:8px;background:var(--gray-bg);border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:4px;transition:.3s;}
+
+/* Calendar heatmap */
+.heatmap{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:100%;}
+.heat-cell{aspect-ratio:1;border-radius:4px;background:var(--gray-bg);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text2);}
+.heat-cell.l1{background:#e0e7ff;}
+.heat-cell.l2{background:#a5b4fc;}
+.heat-cell.l3{background:#6366f1;color:#fff;}
+.heat-cell.l4{background:#4f46e5;color:#fff;}
+
+/* Modal */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--card);border-radius:16px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.15);}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.modal-header h3{font-size:18px;font-weight:600;}
+.modal-body{padding:24px;}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;}
+
+/* Empty */
+.empty{text-align:center;padding:50px 20px;color:var(--text2);}
+.empty .emoji{font-size:48px;margin-bottom:12px;}
+.empty h3{font-size:16px;font-weight:500;color:var(--text);margin-bottom:4px;}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--text);color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;z-index:2000;transition:.3s;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* Week chart */
+.week-chart{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;height:120px;padding-top:20px;}
+.week-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar{width:100%;border-radius:4px 4px 0 0;transition:.3s;min-height:4px;background:var(--primary);}
+.bar-label{font-size:11px;color:var(--text2);}
+.bar-count{font-size:12px;font-weight:600;}
+
+/* Push Settings */
+.push-settings{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
+.slider-container{flex:1;min-width:200px;}
+.slider-label{font-size:13px;color:var(--text2);margin-bottom:6px;display:flex;justify-content:space-between;}
+.slider-value{font-weight:700;color:var(--primary);font-size:18px;}
+input[type=range]{width:100%;height:6px;border-radius:3px;background:var(--gray-bg);-webkit-appearance:none;appearance:none;outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--primary);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 6px rgba(99,102,241,.4);}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--primary);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 6px rgba(99,102,241,.4);}
+.push-preview{background:var(--gray-bg);border-radius:12px;padding:20px;font-size:14px;line-height:1.8;max-height:500px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;}
+.push-preview .pword{font-weight:700;color:var(--primary);}
+.push-preview .pexample{color:var(--text);background:#fff;padding:6px 10px;border-radius:6px;margin:2px 0 6px 16px;display:block;}
+.push-preview .pessay-title{font-weight:700;font-size:16px;color:var(--purple);margin:12px 0 6px;}
+.push-preview .pessay-body{background:#fff;padding:12px;border-radius:8px;margin:4px 0;}
+.push-preview .pkey{background:#fff088;padding:1px 4px;border-radius:3px;font-weight:600;}
+.essay-schedule{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;}
+.essay-schedule-item{text-align:center;padding:8px 4px;border-radius:8px;font-size:12px;}
+.essay-schedule-item.today{background:var(--primary);color:#fff;font-weight:600;}
+
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-bar">
+      <div>
+        <h1>📚 考研英语助手</h1>
+        <div class="subtitle" id="todayDisplay"></div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-white" onclick="exportData()">💾 导出数据</button>
+        <button class="btn btn-white" onclick="document.getElementById('importFile').click()">📥 导入数据</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats" id="statsRow"></div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('vocab')">📖 词汇背诵</button>
+    <button class="tab" onclick="switchTab('essay')">✍️ 作文模板</button>
+    <button class="tab" onclick="switchTab('review')">🔁 复习提醒</button>
+    <button class="tab" onclick="switchTab('stats')">📊 学习统计</button>
+    <button class="tab" onclick="switchTab('push')">📨 每日推送</button>
+  </div>
+
+  <!-- Vocab Tab -->
+  <div class="tab-content active" id="tab-vocab">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">今日词汇</div>
+        <div>
+          <button class="btn btn-outline btn-sm" onclick="prevDay()">‹ 上一组</button>
+          <button class="btn btn-primary btn-sm" onclick="startTodayWords()">开始今日学习</button>
+          <button class="btn btn-outline btn-sm" onclick="nextDay()">下一组 ›</button>
+        </div>
+      </div>
+      <div id="wordContainer"></div>
+      <div class="word-nav" id="wordNav" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Essay Tab -->
+  <div class="tab-content" id="tab-essay">
+    <div class="essay-type-tabs" id="essayTypeTabs"></div>
+    <div id="essayContainer"></div>
+  </div>
+
+  <!-- Review Tab -->
+  <div class="tab-content" id="tab-review">
+    <div class="review-section">
+      <div class="review-header">
+        <div class="card-title">今日复习任务</div>
+        <button class="btn btn-success btn-sm" onclick="completeAllReviews()">全部完成</button>
+      </div>
+      <div class="review-list" id="todayReviewList"></div>
+    </div>
+    <div class="review-section">
+      <div class="review-header">
+        <div class="card-title">逾期复习</div>
+      </div>
+      <div class="review-list" id="overdueReviewList"></div>
+    </div>
+    <div class="review-section">
+      <div class="review-header">
+        <div class="card-title">未来3天</div>
+      </div>
+      <div class="review-list" id="upcomingReviewList"></div>
+    </div>
+  </div>
+
+  <!-- Stats Tab -->
+  <div class="tab-content" id="tab-stats">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px;">学习概览</div>
+      <div id="statsDetail"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px;">本周学习量</div>
+      <div class="week-chart" id="weekChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px;">最近30天活跃度</div>
+      <div class="heatmap" id="heatmap"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px;">词汇掌握情况</div>
+      <div id="vocabProgress"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px;">作文模板进度</div>
+      <div id="essayProgress"></div>
+    </div>
+  </div>
+
+  <!-- Push Tab -->
+  <div class="tab-content" id="tab-push">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px;">⚙️ 推送设置</div>
+      <div class="push-settings">
+        <div class="slider-container">
+          <div class="slider-label">
+            <span>每日推送词汇数</span>
+            <span class="slider-value" id="wordCountDisplay">30</span>
+          </div>
+          <input type="range" id="wordCountSlider" min="20" max="100" step="5" value="30" oninput="updateWordCount(this.value)">
+        </div>
+        <div>
+          <label style="font-size:13px;color:var(--text2);display:block;margin-bottom:6px;">推送时间</label>
+          <select class="form-select" id="pushTimeSelect" style="width:120px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;">
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="09:05" selected>09:05</option>
+            <option value="10:00">10:00</option>
+            <option value="12:00">12:00</option>
+            <option value="18:00">18:00</option>
+            <option value="20:00">20:00</option>
+            <option value="21:00">21:00</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:13px;color:var(--text2);display:block;margin-bottom:6px;">选词方式</label>
+          <select class="form-select" id="wordSourceSelect" style="width:140px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;">
+            <option value="sequential">顺序学习</option>
+            <option value="random" selected>随机抽取</option>
+            <option value="review">优先复习</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <label style="font-size:13px;color:var(--text2);display:block;margin-bottom:8px;">📚 每周作文轮换计划（5种类型循环）</label>
+        <div class="essay-schedule" id="essaySchedule"></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="generatePushPreview()">🔄 生成今日推送</button>
+        <button class="btn btn-success" onclick="copyPushContent()">📋 复制推送内容</button>
+        <button class="btn btn-outline" onclick="savePushSettings()">💾 保存设置</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px;">📱 今日推送预览</div>
+      <div class="push-preview" id="pushPreview">
+        <div style="text-align:center;color:var(--text2);padding:40px;">
+          点击「生成今日推送」按钮预览内容
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="reciteTitle">背诵练习</h3>
+      <button class="btn-icon" onclick="closeReciteModal()">✕</button>
+    </div>
+    <div class="modal-body" id="reciteBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeReciteModal()">关闭</button>
+      <button class="btn btn-success" onclick="markEssayMastered()">标记为已掌握</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Word Bank (考研高频词汇) =====
+const WORD_BANK = [
+  {word:"abandon",phonetic:"/əˈbændən/",meaning:"vt. 放弃；遗弃",example:"He <span class='highlight'>abandoned</span> his family and went abroad.",exampleCn:"他遗弃了家人，去了国外。",tip:"a(否定)+band(绑带)+on → 不再绑在一起 → 放弃"},
+  {word:"abstract",phonetic:"/ˈæbstrækt/",meaning:"adj. 抽象的 n. 摘要",example:"The theory is too <span class='highlight'>abstract</span> for children to understand.",exampleCn:"这个理论太抽象了，孩子们理解不了。",tip:"abs(away)+tract(拉) → 从具体中拉走 → 抽象的"},
+  {word:"accommodate",phonetic:"/əˈkɒmədeɪt/",meaning:"v. 容纳；适应；提供住宿",example:"The hotel can <span class='highlight'>accommodate</span> up to 500 guests.",exampleCn:"这家酒店最多可容纳500位客人。",tip:"ac+com+mod(方式)+ate → 调整方式以适应"},
+  {word:"acknowledge",phonetic:"/əkˈnɒlɪdʒ/",meaning:"vt. 承认；答谢；告知收到",example:"She <span class='highlight'>acknowledged</span> that she had made a mistake.",exampleCn:"她承认自己犯了一个错误。",tip:"ac+knowledge → 让人知道 → 承认"},
+  {word:"adequate",phonetic:"/ˈædɪkwət/",meaning:"adj. 充足的；胜任的",example:"The food is <span class='highlight'>adequate</span> for the trip.",exampleCn:"这些食物足够旅行用的了。",tip:"ad+equ(相等)+ate → 与需求相等的 → 充足的"},
+  {word:"anticipate",phonetic:"/ænˈtɪsɪpeɪt/",meaning:"vt. 预期；预料",example:"We <span class='highlight'>anticipate</span> a successful outcome.",exampleCn:"我们预期会有一个成功的结果。",tip:"anti(前)+cip(取)+ate → 提前取得 → 预料"},
+  {word:"arbitrary",phonetic:"/ˈɑːbɪtrəri/",meaning:"adj. 任意的；武断的",example:"The decision seemed <span class='highlight'>arbitrary</span> and unfair.",exampleCn:"这个决定看起来武断且不公平。",tip:"arbitr(判断)+ary → 凭个人判断的 → 武断的"},
+  {word:"assemble",phonetic:"/əˈsembl/",meaning:"v. 集合；组装",example:"Workers <span class='highlight'>assembled</span> the cars on the production line.",exampleCn:"工人们在生产线上组装汽车。",tip:"as+semble(类似) → 聚到一起 → 集合"},
+  {word:"attribute",phonetic:"/əˈtrɪbjuːt/",meaning:"vt. 归因于 n. 属性",example:"She <span class='highlight'>attributed</span> her success to hard work.",exampleCn:"她把成功归因于努力工作。",tip:"at+tribut(给予)+e → 给予原因 → 归因"},
+  {word:"benefit",phonetic:"/ˈbenɪfɪt/",meaning:"n. 利益 v. 获益",example:"Regular exercise <span class='highlight'>benefits</span> your health.",exampleCn:"定期锻炼有益健康。",tip:"bene(好)+fit(做) → 做好事 → 利益"},
+  {word:"circumstance",phonetic:"/ˈsɜːkəmstəns/",meaning:"n. 情况；环境",example:"Under no <span class='highlight'>circumstances</span> should you give up.",exampleCn:"在任何情况下你都不应该放弃。",tip:"circum(周围)+stance(站) → 周围的状态 → 环境"},
+  {word:"comprehensive",phonetic:"/ˌkɒmprɪˈhensɪv/",meaning:"adj. 全面的；综合的",example:"He gave a <span class='highlight'>comprehensive</span> report on the project.",exampleCn:"他就该项目做了一个全面的报告。",tip:"com+prehens(抓住)+ive → 全部抓住 → 全面的"},
+  {word:"consequence",phonetic:"/ˈkɒnsɪkwəns/",meaning:"n. 结果；后果",example:"You must face the <span class='highlight'>consequences</span> of your actions.",exampleCn:"你必须面对自己行为的后果。",tip:"con+sequ(跟随)+ence → 随之而来的 → 后果"},
+  {word:"contribute",phonetic:"/kənˈtrɪbjuːt/",meaning:"v. 贡献；捐助",example:"Everyone <span class='highlight'>contributed</span> to the charity fund.",exampleCn:"每个人都向慈善基金捐款了。",tip:"con+tribut(给予)+e → 共同给出 → 贡献"},
+  {word:"derive",phonetic:"/dɪˈraɪv/",meaning:"v. 源于；获得",example:"The word <span class='highlight'>derives</span> from Latin.",exampleCn:"这个词源自拉丁语。",tip:"de+riv(河流)+e → 从河流中引出 → 源于"},
+  {word:"diminish",phonetic:"/dɪˈmɪnɪʃ/",meaning:"v. 减少；缩小",example:"The threat of war has <span class='highlight'>diminished</span>.",exampleCn:"战争的威胁已经减弱了。",tip:"di+mini(小)+sh → 使变小 → 减少"},
+  {word:"emphasize",phonetic:"/ˈemfəsaɪz/",meaning:"vt. 强调；着重",example:"The teacher <span class='highlight'>emphasized</span> the importance of reading.",exampleCn:"老师强调了阅读的重要性。",tip:"em+phas(显示)+ize → 显示出来 → 强调"},
+  {word:"essential",phonetic:"/ɪˈsenʃl/",meaning:"adj. 必要的；本质的",example:"Water is <span class='highlight'>essential</span> for life.",exampleCn:"水是生命必需的。",tip:"ess(存在)+ential → 存在所必需的"},
+  {word:"evaluate",phonetic:"/ɪˈvæljueɪt/",meaning:"vt. 评价；评估",example:"We need to <span class='highlight'>evaluate</span> the results carefully.",exampleCn:"我们需要仔细评估结果。",tip:"e+valu(价值)+ate → 评定价值 → 评估"},
+  {word:"evident",phonetic:"/ˈevɪdənt/",meaning:"adj. 明显的；显然的",example:"It is <span class='highlight'>evident</span> that he is lying.",exampleCn:"很明显他在撒谎。",tip:"e+vid(看)+ent → 看得出来的 → 明显的"},
+  {word:"fundamental",phonetic:"/ˌfʌndəˈmentl/",meaning:"adj. 基本的 n. 基本原则",example:"Reading is a <span class='highlight'>fundamental</span> skill.",exampleCn:"阅读是一项基本技能。",tip:"fund(基础)+ment+al → 基础的"},
+  {word:"generate",phonetic:"/ˈdʒenəreɪt/",meaning:"vt. 产生；发电",example:"Solar panels <span class='highlight'>generate</span> electricity.",exampleCn:"太阳能板发电。",tip:"gener(生产)+ate → 产生"},
+  {word:"implement",phonetic:"/ˈɪmplɪment/",meaning:"vt. 实施 n. 工具",example:"The company will <span class='highlight'>implement</span> the new policy.",exampleCn:"公司将实施新政策。",tip:"im+ple(填满)+ment → 填充进去 → 实施"},
+  {word:"indicate",phonetic:"/ˈɪndɪkeɪt/",meaning:"vt. 表明；指示",example:"The data <span class='highlight'>indicates</span> a clear trend.",exampleCn:"数据表明了一个明确的趋势。",tip:"in+dic(说)+ate → 说出 → 表明"},
+  {word:"inevitable",phonetic:"/ɪnˈevɪtəbl/",meaning:"adj. 不可避免的",example:"Change is <span class='highlight'>inevitable</span> in life.",exampleCn:"变化在生活中是不可避免的。",tip:"in(不)+evit(避免)+able → 不可避免的"},
+  {word:"initiative",phonetic:"/ɪˈnɪʃətɪv/",meaning:"n. 主动权；倡议",example:"She took the <span class='highlight'>initiative</span> to solve the problem.",exampleCn:"她主动去解决问题。",tip:"init(开始)+iative → 主动开始 → 主动权"},
+  {word:"integrate",phonetic:"/ˈɪntɪɡreɪt/",meaning:"v. 整合；融入",example:"We must <span class='highlight'>integrate</span> theory with practice.",exampleCn:"我们必须把理论和实践结合起来。",tip:"integr(完整)+ate → 使完整 → 整合"},
+  {word:"legitimate",phonetic:"/lɪˈdʒɪtɪmət/",meaning:"adj. 合法的；合理的",example:"He has a <span class='highlight'>legitimate</span> reason for being late.",exampleCn:"他迟到有一个合理的理由。",tip:"leg(法律)+itim+ate → 法律认可的 → 合法的"},
+  {word:"maintain",phonetic:"/meɪnˈteɪn/",meaning:"vt. 维持；保养",example:"It's hard to <span class='highlight'>maintain</span> a friendship over distance.",exampleCn:"隔着距离维持友谊很难。",tip:"main(手)+tain(握) → 用手握住 → 维持"},
+  {word:"negotiate",phonetic:"/nɪˈɡəʊʃieɪt/",meaning:"v. 谈判；协商",example:"They are <span class='highlight'>negotiating</span> a new contract.",exampleCn:"他们正在协商一份新合同。",tip:"neg(不)+oti(闲暇)+ate → 不闲暇 → 忙于协商"},
+  {word:"objective",phonetic:"/əbˈdʒektɪv/",meaning:"n. 目标 adj. 客观的",example:"Our main <span class='highlight'>objective</span> is to increase sales.",exampleCn:"我们的主要目标是增加销售额。",tip:"ob+ject(扔)+ive → 抛在面前的 → 目标"},
+  {word:"obstacle",phonetic:"/ˈɒbstəkl/",meaning:"n. 障碍；阻碍",example:"Lack of money is the main <span class='highlight'>obstacle</span>.",exampleCn:"缺钱是主要的障碍。",tip:"ob+sta(站)+cle → 站在路中间 → 障碍"},
+  {word:"participate",phonetic:"/pɑːˈtɪsɪpeɪt/",meaning:"vi. 参加；参与",example:"Everyone is encouraged to <span class='highlight'>participate</span>.",exampleCn:"鼓励每个人都参与。",tip:"part(部分)+i+cip(取)+ate → 取得一部分 → 参与"},
+  {word:"perspective",phonetic:"/pəˈspektɪv/",meaning:"n. 视角；观点",example:"Try to see things from a different <span class='highlight'>perspective</span>.",exampleCn:"试着从不同的角度看待事物。",tip:"per+spect(看)+ive → 透过…看 → 视角"},
+  {word:"phenomenon",phonetic:"/fəˈnɒmɪnən/",meaning:"n. 现象",example:"Earthquakes are a natural <span class='highlight'>phenomenon</span>.",exampleCn:"地震是一种自然现象。",tip:"phen(显示)+omenon → 显示出来的 → 现象"},
+  {word:"predominant",phonetic:"/prɪˈdɒmɪnənt/",meaning:"adj. 占主导的；主要的",example:"English is the <span class='highlight'>predominant</span> language online.",exampleCn:"英语是网络上占主导地位的语言。",tip:"pre+domin(统治)+ant → 在前面统治的 → 主导的"},
+  {word:"preserve",phonetic:"/prɪˈzɜːv/",meaning:"vt. 保护；保存",example:"We must <span class='highlight'>preserve</span> our cultural heritage.",exampleCn:"我们必须保护我们的文化遗产。",tip:"pre+serv(保持)+e → 提前保持 → 保存"},
+  {word:"promote",phonetic:"/prəˈməʊt/",meaning:"vt. 促进；推广",example:"The campaign <span class='highlight'>promotes</span> healthy eating.",exampleCn:"该宣传活动推广健康饮食。",tip:"pro(向前)+mot(动)+e → 向前推动 → 促进"},
+  {word:"prospect",phonetic:"/ˈprɒspekt/",meaning:"n. 前景；可能性",example:"Job <span class='highlight'>prospects</span> are improving this year.",exampleCn:"今年的就业前景正在改善。",tip:"pro+spect(看) → 向前看 → 前景"},
+  {word:"pursue",phonetic:"/pəˈsjuː/",meaning:"vt. 追求；继续",example:"She decided to <span class='highlight'>pursue</span> a career in medicine.",exampleCn:"她决定从事医学事业。",tip:"pur(向前)+su(跟) → 向前跟随 → 追求"},
+  {word:"recognize",phonetic:"/ˈrekəɡnaɪz/",meaning:"vt. 认出；承认",example:"I didn't <span class='highlight'>recognize</span> you with short hair.",exampleCn:"你剪了短发我没认出来。",tip:"re+cogn(知道)+ize → 再次知道 → 认出"},
+  {word:"relevant",phonetic:"/ˈreləvənt/",meaning:"adj. 相关的；切题的",example:"This information is not <span class='highlight'>relevant</span> to the case.",exampleCn:"这个信息与案件无关。",tip:"re+lev(举起)+ant → 提出来相关的 → 相关的"},
+  {word:"reluctant",phonetic:"/rɪˈlʌktənt/",meaning:"adj. 不情愿的",example:"He was <span class='highlight'>reluctant</span> to leave his hometown.",exampleCn:"他不情愿离开家乡。",tip:"re+luct(挣扎)+ant → 挣扎着不情愿"},
+  {word:"remarkable",phonetic:"/rɪˈmɑːkəbl/",meaning:"adj. 显著的；非凡的",example:"She has made <span class='highlight'>remarkable</span> progress.",exampleCn:"她取得了显著的进步。",tip:"re+mark(标记)+able → 值得标记的 → 显著的"},
+  {word:"represent",phonetic:"/ˌreprɪˈzent/",meaning:"vt. 代表；表示",example:"The lawyer <span class='highlight'>represented</span> the company in court.",exampleCn:"律师代表公司出庭。",tip:"re+present(呈现) → 重新呈现 → 代表"},
+  {word:"resort",phonetic:"/rɪˈzɔːt/",meaning:"vi. 求助 n. 度假胜地",example:"Don't <span class='highlight'>resort</span> to violence to solve problems.",exampleCn:"不要诉诸暴力来解决问题。",tip:"re+sort(出去) → 反复出去 → 常去的地方 → 度假胜地"},
+  {word:"reveal",phonetic:"/rɪˈviːl/",meaning:"vt. 揭示；显示",example:"The study <span class='highlight'>revealed</span> surprising results.",exampleCn:"这项研究揭示了令人惊讶的结果。",tip:"re+veal(面纱) → 揭开面纱 → 揭示"},
+  {word:"significant",phonetic:"/sɪɡˈnɪfɪkənt/",meaning:"adj. 重大的；有意义的",example:"There has been a <span class='highlight'>significant</span> improvement.",exampleCn:"已经有了显著的改善。",tip:"sign(标记)+ific+ant → 值得标记的 → 重大的"},
+  {word:"subsequent",phonetic:"/ˈsʌbsɪkwənt/",meaning:"adj. 随后的；后来的",example:"<span class='highlight'>Subsequent</span> events proved him right.",exampleCn:"随后的事件证明他是对的。",tip:"sub(下面)+sequ(跟随)+ent → 跟在后面的 → 随后的"},
+  {word:"sustain",phonetic:"/səˈsteɪn/",meaning:"vt. 维持；支撑",example:"The economy cannot <span class='highlight'>sustain</span> such growth.",exampleCn:"经济无法维持这样的增长。",tip:"sus(下面)+tain(握) → 在下面撑住 → 支撑"},
+  {word:"tackle",phonetic:"/ˈtækl/",meaning:"vt. 处理；解决",example:"We need to <span class='highlight'>tackle</span> the root cause of the problem.",exampleCn:"我们需要解决问题的根源。",tip:"tackle 原意是「抱住摔倒」 → 引申为处理难题"},
+  {word:"tendency",phonetic:"/ˈtendənsi/",meaning:"n. 倾向；趋势",example:"There is a growing <span class='highlight'>tendency</span> towards remote work.",exampleCn:"远程工作有增长的趋势。",tip:"tend(伸展)+ency → 向某方向伸展 → 趋势"},
+  {word:"transform",phonetic:"/trænsˈfɔːm/",meaning:"v. 改变；变形",example:"Technology has <span class='highlight'>transformed</span> our lives.",exampleCn:"科技改变了我们的生活。",tip:"trans(横过)+form(形状) → 改变形状 → 变形"},
+  {word:"transition",phonetic:"/trænˈzɪʃn/",meaning:"n. 过渡；转变",example:"The country is in a period of <span class='highlight'>transition</span>.",exampleCn:"这个国家正处于过渡期。",tip:"trans+it(走)+ion → 走过去 → 过渡"},
+  {word:"ultimate",phonetic:"/ˈʌltɪmət/",meaning:"adj. 最终的；根本的",example:"Our <span class='highlight'>ultimate</span> goal is to win the championship.",exampleCn:"我们的最终目标是赢得冠军。",tip:"ultim(最后)+ate → 最终的"},
+  {word:"undergo",phonetic:"/ˌʌndəˈɡəʊ/",meaning:"vt. 经历；遭受",example:"The company is <span class='highlight'>undergoing</span> major changes.",exampleCn:"这家公司正在经历重大变革。",tip:"under+go → 从下面走过 → 经历"},
+  {word:"valid",phonetic:"/ˈvælɪd/",meaning:"adj. 有效的；合理的",example:"This ticket is <span class='highlight'>valid</span> for three days.",exampleCn:"这张票有效期为三天。",tip:"val(价值)+id → 有价值的 → 有效的"},
+  {word:"viable",phonetic:"/ˈvaɪəbl/",meaning:"adj. 可行的",example:"Is this a <span class='highlight'>viable</span> solution to the problem?",exampleCn:"这是这个问题的可行方案吗？",tip:"vi(生命)+able → 能活的 → 可行的"},
+  {word:"warrant",phonetic:"/ˈwɒrənt/",meaning:"vt. 保证 n. 凭证",example:"The results <span class='highlight'>warrant</span> further investigation.",exampleCn:"这些结果值得进一步调查。",tip:"warn(警告)的变体 → 保证不再警告 → 凭证"},
+  {word:"yield",phonetic:"/jiːld/",meaning:"v. 屈服 n. 产量",example:"The farm <span class='highlight'>yielded</span> a record harvest this year.",exampleCn:"这个农场今年获得了创纪录的收成。",tip:"yield 原意「支付」 → 引申为产出"},
+  {word:"absorb",phonetic:"/əbˈzɔːb/",meaning:"vt. 吸收；理解",example:"Plants <span class='highlight'>absorb</span> carbon dioxide from the air.",exampleCn:"植物从空气中吸收二氧化碳。",tip:"ab+sorb(吸取) → 吸收"},
+  {word:"abundant",phonetic:"/əˈbʌndənt/",meaning:"adj. 丰富的；充裕的",example:"This region has <span class='highlight'>abundant</span> natural resources.",exampleCn:"该地区有丰富的自然资源。",tip:"ab+und(波浪)+ant → 像波浪一样多 → 丰富"},
+  {word:"accelerate",phonetic:"/əkˈseləreɪt/",meaning:"v. 加速",example:"The car <span class='highlight'>accelerated</span> to 100 km/h in seconds.",exampleCn:"汽车在几秒内加速到100公里/小时。",tip:"ac+celer(快速)+ate → 加速"},
+  {word:"accumulate",phonetic:"/əˈkjuːmjəleɪt/",meaning:"v. 积累；堆积",example:"Dust had <span class='highlight'>accumulated</span> in the empty house.",exampleCn:"空房子里积满了灰尘。",tip:"ac+cumul(堆)+ate → 堆积起来 → 积累"},
+  {word:"acquire",phonetic:"/əˈkwaɪə/",meaning:"vt. 获得；学到",example:"She <span class='highlight'>acquired</span> a new skill through practice.",exampleCn:"她通过练习学到了一项新技能。",tip:"ac+quire(寻求) → 努力寻求得到 → 获得"},
+  {word:"adapt",phonetic:"/əˈdæpt/",meaning:"v. 适应；改编",example:"Children can <span class='highlight'>adapt</span> to new environments quickly.",exampleCn:"孩子们能很快适应新环境。",tip:"ad+apt(适合) → 使适合 → 适应"},
+  {word:"adopt",phonetic:"/əˈdɒpt/",meaning:"vt. 采用；收养",example:"The company <span class='highlight'>adopted</span> a new marketing strategy.",exampleCn:"公司采用了新的营销策略。",tip:"ad+opt(选择) → 选择采纳 → 采用"},
+  {word:"adverse",phonetic:"/ˈædvɜːs/",meaning:"adj. 不利的；相反的",example:"The drug may have <span class='highlight'>adverse</span> effects.",exampleCn:"这种药可能有不良副作用。",tip:"ad+verse(转) → 转向相反的 → 不利的"},
+  {word:"advocate",phonetic:"/ˈædvəkeɪt/",meaning:"vt. 提倡 n. 拥护者",example:"She <span class='highlight'>advocates</span> equal pay for women.",exampleCn:"她提倡女性同工同酬。",tip:"ad+voc(声音)+ate → 发出声音 → 提倡"},
+  {word:"allocate",phonetic:"/ˈæləkeɪt/",meaning:"vt. 分配；拨给",example:"The government <span class='highlight'>allocated</span> funds for education.",exampleCn:"政府为教育拨出了资金。",tip:"al+loc(地方)+ate → 放到各地方 → 分配"},
+  {word:"alternative",phonetic:"/ɔːlˈtɜːnətɪv/",meaning:"n. 替代方案 adj. 另类的",example:"We need to find an <span class='highlight'>alternative</span> solution.",exampleCn:"我们需要找到替代方案。",tip:"alter(其他)+native → 其他的选择 → 替代"},
+  {word:"ambiguous",phonetic:"/æmˈbɪɡjuəs/",meaning:"adj. 模糊的；有歧义的",example:"His answer was <span class='highlight'>ambiguous</span> and confusing.",exampleCn:"他的回答模棱两可，令人困惑。",tip:"ambi(两边)+gu(走)+ous → 两边走 → 模糊的"},
+  {word:"analyze",phonetic:"/ˈænəlaɪz/",meaning:"vt. 分析",example:"Scientists <span class='highlight'>analyzed</span> the data carefully.",exampleCn:"科学家们仔细分析了数据。",tip:"ana(分开)+lyze(松开) → 松开分解 → 分析"},
+  {word:"annual",phonetic:"/ˈænjuəl/",meaning:"adj. 年度的 n. 年刊",example:"The company holds its <span class='highlight'>annual</span> meeting in January.",exampleCn:"公司在一月份举行年度会议。",tip:"ann(年)+ual → 年度的"},
+  {word:"appeal",phonetic:"/əˈpiːl/",meaning:"n./v. 呼吁；吸引力",example:"The design has broad <span class='highlight'>appeal</span> to young people.",exampleCn:"这个设计对年轻人有广泛的吸引力。",tip:"ap+peal(拉) → 拉向自己 → 吸引"},
+  {word:"approach",phonetic:"/əˈprəʊtʃ/",meaning:"n. 方法 v. 接近",example:"We need a new <span class='highlight'>approach</span> to the problem.",exampleCn:"我们需要一种新的方法来解决这个问题。",tip:"ap+proach(近) → 接近 → 方法"},
+  {word:"appropriate",phonetic:"/əˈprəʊpriət/",meaning:"adj. 适当的",example:"Wear <span class='highlight'>appropriate</span> clothing for the interview.",exampleCn:"面试时要穿得体的衣服。",tip:"ap+propri(适当)+ate → 适当的"},
+  {word:"approve",phonetic:"/əˈpruːv/",meaning:"vt. 批准；赞成",example:"The board <span class='highlight'>approved</span> the proposal unanimously.",exampleCn:"董事会一致批准了该提案。",tip:"ap+prove(证明) → 证明可行 → 批准"},
+  {word:"assess",phonetic:"/əˈses/",meaning:"vt. 评估；评定",example:"Teachers <span class='highlight'>assess</span> students' progress regularly.",exampleCn:"老师定期评估学生的进步。",tip:"as+sess(坐) → 坐在旁边评判 → 评估"},
+  {word:"assign",phonetic:"/əˈsaɪn/",meaning:"vt. 分配；指派",example:"The teacher <span class='highlight'>assigned</span> homework to the class.",exampleCn:"老师给全班布置了作业。",tip:"as+sign(标记) → 标记给出 → 分配"},
+  {word:"assist",phonetic:"/əˈsɪst/",meaning:"v. 协助；帮助",example:"Can you <span class='highlight'>assist</span> me with this task?",exampleCn:"你能协助我完成这个任务吗？",tip:"as+sist(站) → 站在旁边帮忙 → 协助"},
+  {word:"assume",phonetic:"/əˈsjuːm/",meaning:"vt. 假设；承担",example:"I <span class='highlight'>assume</span> you have read the report.",exampleCn:"我假设你已经读过报告了。",tip:"as+sume(取) → 先拿取 → 假设"},
+  {word:"assure",phonetic:"/əˈʃʊə/",meaning:"vt. 保证；使确信",example:"I can <span class='highlight'>assure</span> you that everything is fine.",exampleCn:"我可以向你保证一切都好。",tip:"as+sure(确定) → 使确定 → 保证"},
+  {word:"attain",phonetic:"/əˈteɪn/",meaning:"vt. 达到；获得",example:"He <span class='highlight'>attained</span> his goal of becoming a doctor.",exampleCn:"他实现了成为医生的目标。",tip:"at+tain(触) → 触碰到 → 达到"},
+  {word:"authentic",phonetic:"/ɔːˈθentɪk/",meaning:"adj. 真实的；可靠的",example:"This is an <span class='highlight'>authentic</span> Italian restaurant.",exampleCn:"这是一家正宗的意大利餐厅。",tip:"authen(作者)+tic → 有作者证明的 → 真实的"},
+  {word:"authority",phonetic:"/ɔːˈθɒrəti/",meaning:"n. 权威；当局",example:"The local <span class='highlight'>authority</span> approved the project.",exampleCn:"地方当局批准了这个项目。",tip:"author(作者)+ity → 创始者的权力 → 权威"},
+  {word:"available",phonetic:"/əˈveɪləbl/",meaning:"adj. 可获得的",example:"Is this product <span class='highlight'>available</span> online?",exampleCn:"这个产品可以在网上买到吗？",tip:"avail(有用)+able → 有用的可得到的 → 可获得的"},
+  {word:"budget",phonetic:"/ˈbʌdʒɪt/",meaning:"n. 预算 v. 规划",example:"We need to stick to our <span class='highlight'>budget</span>.",exampleCn:"我们需要坚持预算。",tip:"budget 原意「皮包」 → 装钱的包 → 预算"},
+  {word:"capable",phonetic:"/ˈkeɪpəbl/",meaning:"adj. 有能力的",example:"She is <span class='highlight'>capable</span> of solving complex problems.",exampleCn:"她有能力解决复杂问题。",tip:"cap(容纳)+able → 能容纳的 → 有能力的"},
+  {word:"category",phonetic:"/ˈkætəɡəri/",meaning:"n. 类别；范畴",example:"Books are sorted by <span class='highlight'>category</span> in the library.",exampleCn:"图书馆的书按类别分类。",tip:"cata(向下)+gory(聚集) → 向下分类 → 类别"},
+  {word:"clarify",phonetic:"/ˈklærɪfaɪ/",meaning:"vt. 澄清；说明",example:"Could you <span class='highlight'>clarify</span> your statement?",exampleCn:"你能澄清一下你的说法吗？",tip:"clar(清楚)+ify → 使清楚 → 澄清"},
+  {word:"collaborate",phonetic:"/kəˈlæbəreɪt/",meaning:"v. 合作；协作",example:"The two teams <span class='highlight'>collaborated</span> on the project.",exampleCn:"两个团队在这个项目上进行了合作。",tip:"col+labor(劳动)+ate → 共同劳动 → 合作"},
+  {word:"commit",phonetic:"/kəˈmɪt/",meaning:"v. 承诺；犯（罪）",example:"He <span class='highlight'>committed</span> himself to finishing the work.",exampleCn:"他承诺要完成这项工作。",tip:"com+mit(送) → 送出 → 承诺"},
+  {word:"compensate",phonetic:"/ˈkɒmpenseɪt/",meaning:"v. 补偿；赔偿",example:"The company will <span class='highlight'>compensate</span> for the loss.",exampleCn:"公司将赔偿损失。",tip:"com+pens(称重)+ate → 平衡重量 → 补偿"},
+  {word:"comply",phonetic:"/kəmˈplaɪ/",meaning:"vi. 遵守；服从",example:"All employees must <span class='highlight'>comply</span> with safety regulations.",exampleCn:"所有员工必须遵守安全规定。",tip:"com+ply(满) → 完全满足要求 → 遵守"},
+  {word:"convey",phonetic:"/kənˈveɪ/",meaning:"vt. 传达；运送",example:"Words cannot <span class='highlight'>convey</span> my gratitude.",exampleCn:"言语无法表达我的感激之情。",tip:"con+vey(路) → 通过路传递 → 传达"},
+  {word:"crucial",phonetic:"/ˈkruːʃl/",meaning:"adj. 关键的；决定性的",example:"Timing is <span class='highlight'>crucial</span> in this matter.",exampleCn:"在这件事上，时机至关重要。",tip:"cruc(十字)+ial → 十字路口的 → 关键的"},
+  {word:"deduce",phonetic:"/dɪˈdjuːs/",meaning:"vt. 推论；演绎",example:"We can <span class='highlight'>deduce</span> the answer from the clues.",exampleCn:"我们可以从线索中推断出答案。",tip:"de+duce(引导) → 向下引导 → 推论"},
+  {word:"detect",phonetic:"/dɪˈtekt/",meaning:"vt. 发现；察觉",example:"The sensor can <span class='highlight'>detect</span> smoke in the room.",exampleCn:"传感器可以检测到房间里的烟雾。",tip:"de+tect(遮盖) → 揭开遮盖 → 发现"},
+  {word:"dilemma",phonetic:"/dɪˈlemə/",meaning:"n. 困境；两难",example:"She faced a <span class='highlight'>dilemma</span> between career and family.",exampleCn:"她在事业和家庭之间面临两难。",tip:"di(二)+lemma(假设) → 两个假设 → 两难"},
+  {word:"diverse",phonetic:"/daɪˈvɜːs/",meaning:"adj. 多样的；不同的",example:"The city has a <span class='highlight'>diverse</span> population.",exampleCn:"这个城市有多元化的人口。",tip:"di+verse(转) → 转向不同方向 → 多样的"},
+  {word:"elaborate",phonetic:"/ɪˈlæbərət/",meaning:"adj. 精细的 v. 详细说明",example:"Could you <span class='highlight'>elaborate</span> on your proposal?",exampleCn:"你能详细说明一下你的建议吗？",tip:"e+labor(劳动)+ate → 花费劳动做的 → 精细的"},
+  {word:"emerge",phonetic:"/ɪˈmɜːdʒ/",meaning:"vi. 出现；浮现",example:"New evidence <span class='highlight'>emerged</span> during the trial.",exampleCn:"审判过程中出现了新的证据。",tip:"e+merge(沉) → 从沉没中出来 → 出现"},
+  {word:"erode",phonetic:"/ɪˈrəʊd/",meaning:"v. 侵蚀；腐蚀",example:"Wind and water <span class='highlight'>erode</span> the rock over time.",exampleCn:"风和水随着时间的推移侵蚀岩石。",tip:"e+rode(咬) → 咬掉 → 侵蚀"},
+  {word:"exploit",phonetic:"/ɪkˈsplɔɪt/",meaning:"vt. 利用；开发",example:"We should <span class='highlight'>exploit</span> renewable energy sources.",exampleCn:"我们应该开发利用可再生能源。",tip:"ex+ploit(折) → 折出来 → 开发利用"},
+  {word:"foster",phonetic:"/ˈfɒstə/",meaning:"vt. 培养；促进",example:"Schools should <span class='highlight'>foster</span> creativity in students.",exampleCn:"学校应该培养学生的创造力。",tip:"foster 原意「喂养」 → 引申为培养"},
+  {word:"fluctuate",phonetic:"/ˈflʌktʃueɪt/",meaning:"v. 波动；起伏",example:"Oil prices <span class='highlight'>fluctuate</span> frequently.",exampleCn:"石油价格频繁波动。",tip:"fluct(流)+uate → 像水流一样波动"},
+  {word:"guarantee",phonetic:"/ˌɡærənˈtiː/",meaning:"n./v. 保证；担保",example:"We <span class='highlight'>guarantee</span> the quality of our products.",exampleCn:"我们保证产品的质量。",tip:"guar(守护)+antee → 守护承诺 → 保证"},
+];
+
+// ===== Essay Templates =====
+const ESSAY_TEMPLATES = {
+  "建议信": {
+    text:`Dear Sir/Madam,
+
+I am writing to express my sincere 【concern】 regarding the issue of campus food waste. As a student who frequently dines at the cafeteria, I have 【observed】 that a significant amount of food is being thrown away on a daily basis.
+
+I would like to 【put forward】 a few practical suggestions. First, the cafeteria could 【introduce】 smaller portion sizes at reduced prices, which would allow students to 【purchase】 only what they can consume. Second, awareness campaigns should be 【launched】 to remind students of the importance of cherishing food. Third, 【implementing】 a reward system for those who finish their meals might also be 【effective】.
+
+I sincerely hope that my suggestions will be 【taken into consideration】. I believe that with collective efforts, we can 【make a difference】 in reducing food waste on campus.
+
+I am looking forward to your favorable reply.
+
+Yours sincerely,
+Li Ming`,
+    translation:`尊敬的先生/女士：
+我写信是为了表达我对校园食物浪费问题的真诚关切。作为经常在食堂用餐的学生，我观察到每天有大量食物被浪费。
+
+我想提出几条实用的建议。首先，食堂可以提供更小份量的餐食，并相应降低价格，这样学生就可以只购买自己能吃完的量。其次，应发起宣传活动，提醒学生爱惜食物的重要性。第三，对吃完餐食的学生实施奖励制度可能也会很有效。
+
+我真诚希望我的建议能被予以考虑。我相信通过共同努力，我们可以在减少校园食物浪费方面有所作为。
+
+期待您的回复。
+此致
+敬礼
+李明`,
+    translations:[
+      {phrase:"concern",meaning:"关切，担忧"},
+      {phrase:"observed",meaning:"观察到，注意到"},
+      {phrase:"put forward",meaning:"提出"},
+      {phrase:"introduce",meaning:"引入，推行"},
+      {phrase:"purchase",meaning:"购买"},
+      {phrase:"launched",meaning:"发起，启动"},
+      {phrase:"implementing",meaning:"实施，执行"},
+      {phrase:"effective",meaning:"有效的"},
+      {phrase:"taken into consideration",meaning:"予以考虑"},
+      {phrase:"make a difference",meaning:"有所作为，产生影响"},
+    ]
+  },
+  "邀请信": {
+    text:`Dear Professor Smith,
+
+I am writing to 【extend a warm invitation】 to you to attend the annual Academic Forum on Artificial Intelligence, which will be 【held】 at our university on October 15th, 2026.
+
+The forum will 【feature】 presentations from renowned scholars in the field and will 【cover】 topics ranging from machine learning to ethical AI. As a leading expert in this area, your 【participation】 would greatly 【enrich】 the discussions. We would be honored if you could 【deliver】 a keynote speech sharing your latest research 【findings】.
+
+The event will 【take place】 in the Main Auditorium from 9:00 a.m. to 5:00 p.m. All expenses including travel and accommodation will be 【covered】 by our university.
+
+We sincerely hope you can 【accept】 our invitation and look forward to your reply at your earliest 【convenience】.
+
+Yours sincerely,
+Li Ming`,
+    translation:`尊敬的史密斯教授：
+我写信是为了诚挚邀请您参加将于2026年10月15日在我校举办的年度人工智能学术论坛。
+
+论坛将邀请知名学者进行演讲，涵盖从机器学习到AI伦理等主题。作为该领域的顶尖专家，您的参与将极大地丰富讨论内容。如果您能发表主题演讲，分享您最新的研究成果，我们将深感荣幸。
+
+活动将于上午9点至下午5点在主礼堂举行。包括差旅和住宿在内的所有费用将由我校承担。
+
+我们真诚希望您能接受我们的邀请，并期待您尽早回复。
+此致
+敬礼
+李明`,
+    translations:[
+      {phrase:"extend a warm invitation",meaning:"致以热烈邀请"},
+      {phrase:"held",meaning:"举办"},
+      {phrase:"feature",meaning:"以…为特色"},
+      {phrase:"cover",meaning:"涵盖，覆盖"},
+      {phrase:"participation",meaning:"参与"},
+      {phrase:"enrich",meaning:"丰富"},
+      {phrase:"deliver",meaning:"发表，呈现"},
+      {phrase:"findings",meaning:"研究成果，发现"},
+      {phrase:"take place",meaning:"举行"},
+      {phrase:"covered",meaning:"承担，覆盖"},
+      {phrase:"accept",meaning:"接受"},
+      {phrase:"convenience",meaning:"方便"},
+    ]
+  },
+  "道歉信": {
+    text:`Dear Tom,
+
+I am writing to 【express my sincere apology】 for failing to attend the meeting that was 【scheduled】 for last Friday. I deeply 【regret】 that I was unable to be present.
+
+The reason for my 【absence】 was that I was involved in an unexpected emergency. My roommate suddenly fell ill and had to be 【rushed】 to the hospital. I had to 【accompany】 him and stayed at the hospital until his family arrived. I understand that my absence may have caused 【inconvenience】 to the team.
+
+To 【make up for】 my absence, I have already 【contacted】 my colleagues and obtained the meeting minutes. I will 【catch up】 on the discussed items and 【submit】 my part of the work by this Wednesday. Please let me know if there is anything else I can do to 【compensate】 for the inconvenience.
+
+Once again, I sincerely 【apologize】 for any trouble I have caused and hope for your understanding.
+
+Yours sincerely,
+Li Ming`,
+    translation:`亲爱的汤姆：
+我写信是为了对未能出席上周五安排的会议表达我真诚的歉意。对于未能到场，我深感遗憾。
+
+我缺席的原因是遇到了突发紧急情况。我的室友突然生病，被紧急送往医院。我必须陪同他，并在医院一直待到他的家人到来。我知道我的缺席可能给团队带来了不便。
+
+为弥补缺席，我已经联系了同事并拿到了会议纪要。我会在本周三之前赶上讨论的内容并提交我负责的部分工作。如果还有其他我能做的来补偿不便之处，请告诉我。
+
+再次为我造成的任何麻烦真诚道歉，希望您能理解。
+此致
+敬礼
+李明`,
+    translations:[
+      {phrase:"express my sincere apology",meaning:"表达真诚的歉意"},
+      {phrase:"scheduled",meaning:"安排，预定"},
+      {phrase:"regret",meaning:"遗憾，后悔"},
+      {phrase:"absence",meaning:"缺席"},
+      {phrase:"rushed",meaning:"紧急送往"},
+      {phrase:"accompany",meaning:"陪同"},
+      {phrase:"inconvenience",meaning:"不便"},
+      {phrase:"make up for",meaning:"弥补"},
+      {phrase:"contacted",meaning:"联系"},
+      {phrase:"catch up",meaning:"赶上"},
+      {phrase:"submit",meaning:"提交"},
+      {phrase:"compensate",meaning:"补偿"},
+      {phrase:"apologize",meaning:"道歉"},
+    ]
+  },
+  "感谢信": {
+    text:`Dear Professor Wang,
+
+I am writing to 【express my heartfelt gratitude】 for your invaluable guidance and support during my thesis writing. Your 【expertise】 and patience have made a 【profound impact】 on my academic journey.
+
+When I first 【embarked on】 this research, I was uncertain about the direction. It was your 【insightful】 suggestions that helped me 【clarify】 my research questions and 【refine】 my methodology. The time you 【devoted】 to reviewing my drafts and the 【constructive】 feedback you provided were truly 【invaluable】. Thanks to your 【mentorship】, I was able to complete the thesis with confidence.
+
+I will always 【treasure】 the knowledge and skills I have gained under your supervision. I hope to have the opportunity to 【reciprocate】 your kindness in the future. Please do not hesitate to 【reach out】 if there is anything I can assist you with.
+
+Once again, thank you for your 【unwavering】 support. I wish you all the best in your future endeavors.
+
+Yours sincerely,
+Li Ming`,
+    translation:`尊敬的王教授：
+我写信是为了对您在论文写作期间给予的宝贵指导和支持表达我衷心的感谢。您的专业知识和耐心对我的学术之旅产生了深远的影响。
+
+当我最初着手这项研究时，我对方向感到不确定。正是您富有见地的建议帮助我明确了研究问题，完善了研究方法。您投入在审阅我的草稿和提供的建设性反馈上的时间是无价的。得益于您的指导，我才能自信地完成论文。
+
+我会永远珍惜在您指导下获得的知识和技能。我希望将来有机会回报您的善意。如果有什么我可以协助的，请随时联系我。
+
+再次感谢您坚定不移的支持。祝您在未来的工作中一切顺利。
+此致
+敬礼
+李明`,
+    translations:[
+      {phrase:"express my heartfelt gratitude",meaning:"表达衷心的感谢"},
+      {phrase:"expertise",meaning:"专业知识"},
+      {phrase:"profound impact",meaning:"深远影响"},
+      {phrase:"embarked on",meaning:"开始，着手"},
+      {phrase:"insightful",meaning:"有见地的"},
+      {phrase:"clarify",meaning:"澄清，明确"},
+      {phrase:"refine",meaning:"完善，精炼"},
+      {phrase:"devoted",meaning:"投入，奉献"},
+      {phrase:"constructive",meaning:"建设性的"},
+      {phrase:"invaluable",meaning:"无价的"},
+      {phrase:"mentorship",meaning:"导师指导"},
+      {phrase:"treasure",meaning:"珍惜"},
+      {phrase:"reciprocate",meaning:"回报"},
+      {phrase:"reach out",meaning:"联系"},
+      {phrase:"unwavering",meaning:"坚定不移的"},
+    ]
+  },
+  "投诉信": {
+    text:`Dear Manager,
+
+I am writing to 【lodge a formal complaint】 regarding the electronic dictionary I 【purchased】 from your online store on June 20th, 2026. The product has 【failed to meet】 the advertised standards.
+
+Upon receiving the device, I discovered several issues. First, the screen 【displays】 a noticeable flickering, which makes reading extremely uncomfortable. Second, the battery 【lasts】 only two hours on a full charge, far 【below】 the claimed ten hours. Third, the pronunciation function 【malfunctions】 intermittently. I have already 【attempted】 to contact your customer service twice, but no satisfactory 【response】 has been provided.
+
+I would like to 【request】 either a full refund or a replacement with a new, properly functioning unit. I believe this is a 【reasonable】 request given the circumstances. I have 【attached】 a copy of the receipt and photos demonstrating the defects for your 【reference】.
+
+I expect to 【receive】 a reply within seven days. If this matter is not 【resolved】 satisfactorily, I will have no choice but to 【escalate】 the complaint to the Consumer Protection Association.
+
+I look forward to your prompt response.
+
+Yours sincerely,
+Li Ming`,
+    translation:`尊敬的经理：
+我写信是为了对2026年6月20日在贵网店购买的电子词典提出正式投诉。该产品未能达到广告宣传的标准。
+
+收到设备后，我发现几个问题。首先，屏幕有明显的闪烁，导致阅读极不舒适。其次，充满电后电池只能续航两小时，远低于声称的十小时。第三，发音功能间歇性故障。我已两次联系贵公司客服，但未得到满意的回复。
+
+我要求全额退款或更换一台正常运作的新机。考虑到情况，我认为这是合理的要求。我已附上收据副本和证明缺陷的照片供您参考。
+
+我期望在七天内收到回复。如果此事未能圆满解决，我将不得不向消费者保护协会投诉升级。
+
+期待您的及时回复。
+此致
+敬礼
+李明`,
+    translations:[
+      {phrase:"lodge a formal complaint",meaning:"提出正式投诉"},
+      {phrase:"purchased",meaning:"购买"},
+      {phrase:"failed to meet",meaning:"未能达到"},
+      {phrase:"displays",meaning:"显示"},
+      {phrase:"lasts",meaning:"持续，维持"},
+      {phrase:"below",meaning:"低于"},
+      {phrase:"malfunctions",meaning:"故障"},
+      {phrase:"attempted",meaning:"尝试"},
+      {phrase:"response",meaning:"回复，回应"},
+      {phrase:"request",meaning:"请求"},
+      {phrase:"reasonable",meaning:"合理的"},
+      {phrase:"attached",meaning:"附上"},
+      {phrase:"reference",meaning:"参考"},
+      {phrase:"receive",meaning:"收到"},
+      {phrase:"resolved",meaning:"解决"},
+      {phrase:"escalate",meaning:"升级，上报"},
+    ]
+  },
+};
+
+
+// ===== Ebbinghaus intervals =====
+const REVIEW_INTERVALS = [1, 2, 4, 7, 15, 30]; // days
+
+// ===== State =====
+let state = {
+  wordProgress: {}, // word -> {status, learnedDate, reviewStage, reviewDates, lastReviewDate}
+  essayProgress: {}, // essayType -> {status, practicedDate, practiceCount, masteredDate}
+  studyLog: {}, // dateStr -> {wordsLearned, wordsReviewed, essaysPracticed}
+  currentDay: 0, // which batch of 10 words
+  streak: 0,
+  lastStudyDate: null,
+  pushSettings: {wordCount:30, pushTime:'09:05', wordSource:'random'},
+  pushHistory: {}, // dateStr -> {words:[], essayType}
+};
+
+function loadData(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('kaoyan_state')||'null');
+    if(saved)state={...state,...saved};
+  }catch(e){}
+}
+function saveData(){
+  localStorage.setItem('kaoyan_state',JSON.stringify(state));
+}
+
+function todayStr(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function dateStr(offset){
+  const d=new Date();
+  d.setDate(d.getDate()+offset);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function daysBetween(date1,date2){
+  const d1=new Date(date1+'T00:00:00'),d2=new Date(date2+'T00:00:00');
+  return Math.round((d2-d1)/86400000);
+}
+
+// ===== Tabs =====
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='vocab')renderVocab();
+  else if(name==='essay')renderEssay();
+  else if(name==='review')renderReview();
+  else if(name==='stats')renderStats();
+  else if(name==='push')renderPush();
+}
+
+// ===== Vocabulary =====
+function getTodayWords(){
+  const start = state.currentDay * 10;
+  return WORD_BANK.slice(start, start + 10);
+}
+
+function renderVocab(){
+  const container = document.getElementById('wordContainer');
+  const nav = document.getElementById('wordNav');
+  const words = getTodayWords();
+  if(words.length === 0){
+    container.innerHTML = `<div class="empty"><div class="emoji">🎉</div><h3>全部词汇已完成</h3><p>你已经学完了所有 ${WORD_BANK.length} 个词汇！</p></div>`;
+    nav.style.display = 'none';
+    return;
+  }
+  // Check if this batch is already completed
+  const allDone = words.every(w => {
+    const p = state.wordProgress[w.word];
+    return p && p.status === 'known';
+  });
+  if(allDone){
+    container.innerHTML = `<div class="empty"><div class="emoji">✅</div><h3>本组词汇已完成</h3><p>第 ${state.currentDay+1} 组共 ${words.length} 个词汇全部学完</p>
+    <button class="btn btn-primary" style="margin-top:12px;" onclick="nextDay()">继续下一组 →</button></div>`;
+    nav.style.display = 'none';
+    return;
+  }
+  nav.style.display = 'flex';
+  renderWordNav(words);
+  showWord(0);
+}
+
+let currentWordIndex = 0;
+
+function showWord(idx){
+  currentWordIndex = idx;
+  const words = getTodayWords();
+  if(idx >= words.length){renderVocab();return;}
+  const w = words[idx];
+  const p = state.wordProgress[w.word] || {};
+  const container = document.getElementById('wordContainer');
+  container.innerHTML = `
+    <div class="word-card">
+      <div class="word-day-badge">第${state.currentDay+1}组 · ${idx+1}/${words.length}</div>
+      <div class="word-english">${w.word}</div>
+      <div class="word-phonetic">${w.phonetic}</div>
+      <div class="word-meaning">${w.meaning}</div>
+      <div class="word-example">${w.example}</div>
+      ${w.exampleCn ? `<div class="word-example-cn">📖 ${w.exampleCn}</div>` : ''}
+      <div class="word-tip"><span class="icon">💡</span><span>${w.tip}</span></div>
+      <div class="word-actions">
+        <button class="word-btn word-btn-known" onclick="markWord('${escapeAttr(w.word)}','known')">
+          <span>✓ 认识</span><span class="label">熟练掌握</span>
+        </button>
+        <button class="word-btn word-btn-fuzzy" onclick="markWord('${escapeAttr(w.word)}','fuzzy')">
+          <span>≈ 模糊</span><span class="label">需复习</span>
+        </button>
+        <button class="word-btn word-btn-unknown" onclick="markWord('${escapeAttr(w.word)}','unknown')">
+          <span>✗ 不认识</span><span class="label">重点记忆</span>
+        </button>
+      </div>
+    </div>
+  `;
+  renderWordNav(words);
+}
+
+function renderWordNav(words){
+  const nav = document.getElementById('wordNav');
+  nav.innerHTML = `
+    <button class="btn btn-outline btn-sm" onclick="showWord(${currentWordIndex-1})" ${currentWordIndex===0?'disabled':''}>‹ 上一个</button>
+    <div class="word-progress">
+      ${words.map((w,i)=>{
+        const p = state.wordProgress[w.word];
+        let cls = 'pending';
+        if(i === currentWordIndex) cls = 'current';
+        else if(p){cls = p.status === 'known' ? 'done' : p.status === 'fuzzy' ? 'fuzzy' : 'unknown';}
+        return `<div class="word-dot ${cls}" onclick="showWord(${i})">${i+1}</div>`;
+      }).join('')}
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="showWord(${currentWordIndex+1})" ${currentWordIndex>=words.length-1?'disabled':''}>下一个 ›</button>
+  `;
+}
+
+function markWord(word,status){
+  const today = todayStr();
+  const existing = state.wordProgress[word];
+  if(!existing || existing.status !== 'known'){
+    // First time learning or updating
+    state.wordProgress[word] = {
+      status,
+      learnedDate: existing ? existing.learnedDate : today,
+      reviewStage: 0,
+      reviewDates: existing ? existing.reviewDates : [],
+      lastReviewDate: today,
+      nextReviewDate: status === 'known' ? dateStr(REVIEW_INTERVALS[0]) : today,
+    };
+    if(status !== 'known' && (!existing || !existing.learnedDate)){
+      logStudy('wordsLearned', 1);
+    }
+    updateStreak();
+  }
+  saveData();
+  updateStats();
+  showWord(currentWordIndex + 1);
+  if(currentWordIndex >= getTodayWords().length){
+    showToast('本组词汇学习完成！');
+  }
+}
+
+function startTodayWords(){
+  currentWordIndex = 0;
+  showWord(0);
+  document.getElementById('wordContainer').scrollIntoView({behavior:'smooth'});
+}
+
+function prevDay(){
+  if(state.currentDay > 0){
+    state.currentDay--;
+    saveData();
+    currentWordIndex = 0;
+    renderVocab();
+  }else{showToast('已经是第一组了');}
+}
+function nextDay(){
+  const maxDay = Math.ceil(WORD_BANK.length / 10) - 1;
+  if(state.currentDay < maxDay){
+    state.currentDay++;
+    saveData();
+    currentWordIndex = 0;
+    renderVocab();
+  }else{showToast('已经是最后一组了');}
+}
+
+// ===== Essay =====
+let currentEssayType = '建议信';
+let currentEssayTransShown = false;
+
+function toggleEssayTranslation(){
+  currentEssayTransShown = !currentEssayTransShown;
+  const el = document.getElementById('essayTranslationFull');
+  if(el) el.style.display = currentEssayTransShown ? 'block' : 'none';
+  // Re-render the toggle button text
+  renderEssayContent();
+}
+let reciteMode = false;
+
+function renderEssay(){
+  const tabs = document.getElementById('essayTypeTabs');
+  tabs.innerHTML = Object.keys(ESSAY_TEMPLATES).map(type=>{
+    const p = state.essayProgress[type];
+    const badge = p && p.status === 'mastered' ? ' ✅' : p && p.status === 'practicing' ? ' 📝' : '';
+    return `<button class="essay-type-tab ${type===currentEssayType?'active':''}" onclick="selectEssay('${escapeAttr(type)}')">${type}${badge}</button>`;
+  }).join('');
+  renderEssayContent();
+}
+
+function selectEssay(type){
+  currentEssayType = type;
+  reciteMode = false;
+  renderEssay();
+}
+
+function renderEssayContent(){
+  const template = ESSAY_TEMPLATES[currentEssayType];
+  const p = state.essayProgress[currentEssayType] || {};
+  const container = document.getElementById('essayContainer');
+
+  // Convert text: 【word】 → highlighted span
+  let displayText = template.text.replace(/【([^】]+)】/g, '<span class="key">$1</span>');
+
+  container.innerHTML = `
+    <div class="essay-content">
+      <div class="essay-title">${currentEssayType}模板</div>
+      <div class="essay-text">${displayText}</div>
+      <div class="essay-actions" style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="toggleEssayTranslation()">🌐 ${currentEssayTransShown ? '隐藏' : '查看'}全文翻译</button>
+        <button class="btn btn-primary btn-sm" onclick="openReciteMode()">🧠 背诵练习</button>
+        <button class="btn btn-outline btn-sm" onclick="markEssayPracticing()">标记为练习中</button>
+        <button class="btn btn-success btn-sm" onclick="markEssayMastered()">✅ 标记已掌握</button>
+      </div>
+      <div class="essay-translation-full" id="essayTranslationFull" style="display:${currentEssayTransShown?'block':'none'};">
+        <h4 style="font-size:13px;color:var(--text2);margin-bottom:6px;">🌐 全文翻译</h4>
+        <div style="background:var(--gray-bg);padding:14px;border-radius:8px;font-size:14px;line-height:1.8;color:var(--text);white-space:pre-wrap;">${template.translation || '（暂无翻译）'}</div>
+      </div>
+      <div class="essay-translation">
+        <h4>📝 重点词组翻译</h4>
+        <div class="essay-translation-list">
+          ${template.translations.map(t=>`<div><span class="phrase">${t.phrase}</span> — ${t.meaning}</div>`).join('')}
+        </div>
+      </div>
+      <div class="essay-actions">
+        <button class="btn btn-primary" onclick="openReciteMode()">🧠 背诵练习</button>
+        <button class="btn btn-outline" onclick="markEssayPracticing()">标记为练习中</button>
+        <button class="btn btn-success" onclick="markEssayMastered()">✅ 标记已掌握</button>
+      </div>
+      ${p.status ? `<div style="margin-top:12px;font-size:13px;color:var(--text2);">
+        状态：${p.status==='mastered'?'✅ 已掌握':p.status==='practicing'?'📝 练习中':''} ·
+        练习次数：${p.practiceCount||0}
+      </div>`:''}
+    </div>
+  `;
+}
+
+
+function openReciteMode(){
+  const template = ESSAY_TEMPLATES[currentEssayType];
+  // Convert to recite format: show only 【】 prompts, hide rest
+  let reciteText = template.text.replace(/【([^】]+)】/g, '<span class="key-prompt">【$1】</span>');
+  // Non-highlighted text becomes placeholder
+  reciteText = reciteText.replace(/(^[^【]+)/gm, '<span class="key" style="color:transparent;">$1</span>');
+
+  const body = document.getElementById('reciteBody');
+  body.innerHTML = `
+    <p style="font-size:13px;color:var(--text2);margin-bottom:12px;">
+      📌 <strong>背诵练习模式</strong>：根据【紫色提示词】默写完整句子，写完点击「显示原文」对比检查。
+    </p>
+    <div class="essay-text recite-mode" style="border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:12px;">
+      ${reciteText}
+    </div>
+    <textarea class="recite-input" id="reciteInput" placeholder="在此默写全文..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button class="btn btn-outline btn-sm" onclick="toggleReciteAnswer()">👁️ 显示/隐藏原文</button>
+    </div>
+  `;
+  document.getElementById('reciteTitle').textContent = '背诵练习 - ' + currentEssayType;
+  document.getElementById('reciteModal').classList.add('show');
+}
+
+function toggleReciteAnswer(){
+  const text = document.querySelector('#reciteBody .essay-text');
+  text.classList.toggle('recite-mode');
+}
+
+function closeReciteModal(){
+  document.getElementById('reciteModal').classList.remove('show');
+}
+
+function markEssayPracticing(){
+  if(!state.essayProgress[currentEssayType]) state.essayProgress[currentEssayType] = {};
+  state.essayProgress[currentEssayType].status = 'practicing';
+  state.essayProgress[currentEssayType].practicedDate = todayStr();
+  state.essayProgress[currentEssayType].practiceCount = (state.essayProgress[currentEssayType].practiceCount || 0) + 1;
+  logStudy('essaysPracticed', 1);
+  updateStreak();
+  saveData();
+  updateStats();
+  renderEssay();
+  showToast('已标记为练习中');
+}
+
+function markEssayMastered(){
+  if(!state.essayProgress[currentEssayType]) state.essayProgress[currentEssayType] = {};
+  state.essayProgress[currentEssayType].status = 'mastered';
+  state.essayProgress[currentEssayType].masteredDate = todayStr();
+  state.essayProgress[currentEssayType].practiceCount = (state.essayProgress[currentEssayType].practiceCount || 0) + 1;
+  if(!state.essayProgress[currentEssayType].practicedDate) state.essayProgress[currentEssayType].practicedDate = todayStr();
+  logStudy('essaysPracticed', 1);
+  updateStreak();
+  saveData();
+  updateStats();
+  renderEssay();
+  closeReciteModal();
+  showToast('🎉 ' + currentEssayType + ' 已标记为掌握！');
+}
+
+// ===== Review =====
+function renderReview(){
+  const today = todayStr();
+  const reviews = [];
+
+  // Words that need review
+  Object.entries(state.wordProgress).forEach(([word, p])=>{
+    if(p.status !== 'known'){
+      const nextReview = p.nextReviewDate || today;
+      if(nextReview <= today){
+        reviews.push({
+          type:'word',title:word,meta:`${WORD_BANK.find(w=>w.word===word)?.meaning||''}`,
+          nextReview,stage:p.reviewStage||0,word
+        });
+      }
+    }
+  });
+
+  // Essays that need review (practicing but not mastered)
+  Object.entries(state.essayProgress).forEach(([type, p])=>{
+    if(p.status === 'practicing'){
+      reviews.push({
+        type:'essay',title:type+'模板复习',meta:'复习作文模板',
+        nextReview:p.practicedDate||today,stage:0,essayType:type
+      });
+    }
+  });
+
+  // Sort: overdue first
+  reviews.sort((a,b)=>{
+    const aOverdue = a.nextReview < today;
+    const bOverdue = b.nextReview < today;
+    if(aOverdue && !bOverdue) return -1;
+    if(!aOverdue && bOverdue) return 1;
+    return a.nextReview < b.nextReview ? -1 : 1;
+  });
+
+  const todayList = reviews.filter(r => r.nextReview === today);
+  const overdueList = reviews.filter(r => r.nextReview < today);
+  const upcomingList = reviews.filter(r => r.nextReview > today && r.nextReview <= dateStr(3));
+
+  document.getElementById('todayReviewList').innerHTML = todayList.length ?
+    todayList.map(r=>renderReviewItem(r,false)).join('') :
+    '<div class="empty" style="padding:30px;"><div class="emoji">✅</div><h3>今日无复习任务</h3></div>';
+
+  document.getElementById('overdueReviewList').innerHTML = overdueList.length ?
+    overdueList.map(r=>renderReviewItem(r,true)).join('') :
+    '<div class="empty" style="padding:20px;color:var(--text2);font-size:13px;">无逾期复习 ✨</div>';
+
+  document.getElementById('upcomingReviewList').innerHTML = upcomingList.length ?
+    upcomingList.map(r=>renderReviewItem(r,false)).join('') :
+    '<div class="empty" style="padding:20px;color:var(--text2);font-size:13px;">未来3天暂无复习任务</div>';
+}
+
+function renderReviewItem(r,isOverdue){
+  const daysLate = isOverdue ? daysBetween(r.nextReview, todayStr()) : 0;
+  const badgeClass = r.type === 'word' ? 'badge-word' : 'badge-essay';
+  const badgeText = r.type === 'word' ? '词汇' : '作文';
+  let metaText = r.meta;
+  if(isOverdue) metaText += ` · 已逾期${daysLate}天`;
+  else metaText += ` · 今天复习`;
+
+  return `<div class="review-item ${isOverdue?'overdue':'due-today'}">
+    <div class="info">
+      <div class="title">${escapeHtml(r.title)}</div>
+      <div class="meta"><span class="badge ${badgeClass}">${badgeText}</span>${metaText}</div>
+    </div>
+    <button class="btn btn-success btn-sm" onclick="completeReview('${r.type}','${escapeAttr(r.type==='word'?r.word:r.essayType)}')">完成复习</button>
+  </div>`;
+}
+
+function completeReview(type,key){
+  if(type === 'word'){
+    const p = state.wordProgress[key];
+    if(p){
+      p.lastReviewDate = todayStr();
+      p.reviewDates = p.reviewDates || [];
+      p.reviewDates.push(todayStr());
+      p.reviewStage = Math.min((p.reviewStage||0) + 1, REVIEW_INTERVALS.length - 1);
+      // If reviewed enough times, mark as known
+      if(p.reviewStage >= REVIEW_INTERVALS.length - 1 && p.status !== 'unknown'){
+        p.status = 'known';
+        p.nextReviewDate = null;
+      }else{
+        p.nextReviewDate = dateStr(REVIEW_INTERVALS[p.reviewStage] || 30);
+      }
+      logStudy('wordsReviewed', 1);
+    }
+  }else{
+    // Essay review - just mark as reviewed
+    logStudy('essaysPracticed', 1);
+  }
+  saveData();
+  updateStats();
+  renderReview();
+  showToast('复习完成 ✓');
+}
+
+function completeAllReviews(){
+  const items = document.querySelectorAll('#todayReviewList .review-item, #overdueReviewList .review-item');
+  items.forEach(item=>{
+    const btn = item.querySelector('button');
+    if(btn) btn.click();
+  });
+  showToast('全部复习完成！🎉');
+}
+
+// ===== Stats =====
+function updateStats(){
+  const totalWords = WORD_BANK.length;
+  const learnedWords = Object.values(state.wordProgress).filter(p=>p.status).length;
+  const masteredWords = Object.values(state.wordProgress).filter(p=>p.status==='known').length;
+  const totalEssays = Object.keys(ESSAY_TEMPLATES).length;
+  const masteredEssays = Object.values(state.essayProgress).filter(p=>p.status==='mastered').length;
+  const todayLog = state.studyLog[todayStr()] || {};
+  const todayWords = (todayLog.wordsLearned||0);
+  const todayReviews = (todayLog.wordsReviewed||0) + (todayLog.essaysPracticed||0);
+
+  // Count pending reviews
+  let pendingReviews = 0;
+  Object.values(state.wordProgress).forEach(p=>{
+    if(p.status !== 'known' && p.nextReviewDate && p.nextReviewDate <= todayStr()) pendingReviews++;
+  });
+  Object.values(state.essayProgress).forEach(p=>{
+    if(p.status === 'practicing') pendingReviews++;
+  });
+
+  const stats = [
+    {icon:'📖',color:'var(--primary)',bg:'var(--primary-l)',num:`${learnedWords}/${totalWords}`,label:'已学词汇'},
+    {icon:'✅',color:'var(--green)',bg:'var(--green-bg)',num:masteredWords,label:'已掌握'},
+    {icon:'⭐',color:'var(--orange)',bg:'var(--orange-bg)',num:todayWords,label:'今日新学'},
+    {icon:'🔁',color:'var(--red)',bg:'var(--red-bg)',num:pendingReviews,label:'待复习'},
+    {icon:'✍️',color:'var(--purple)',bg:'var(--purple-bg)',num:`${masteredEssays}/${totalEssays}`,label:'作文模板'},
+    {icon:'🔥',color:'#f97316',bg:'#ffedd5',num:state.streak||0,label:'连续天数'},
+  ];
+  document.getElementById('statsRow').innerHTML = stats.map(s=>`
+    <div class="stat-card">
+      <div class="stat-icon" style="background:${s.bg};color:${s.color};">${s.icon}</div>
+      <div class="stat-info">
+        <div class="num" style="color:${s.color};">${s.num}</div>
+        <div class="label">${s.label}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderStats(){
+  const totalWords = WORD_BANK.length;
+  const learnedWords = Object.values(state.wordProgress).filter(p=>p.status).length;
+  const masteredWords = Object.values(state.wordProgress).filter(p=>p.status==='known').length;
+  const fuzzyWords = Object.values(state.wordProgress).filter(p=>p.status==='fuzzy').length;
+  const unknownWords = Object.values(state.wordProgress).filter(p=>p.status==='unknown').length;
+  const unlearned = totalWords - learnedWords;
+
+  // Stats detail
+  document.getElementById('statsDetail').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+      <div style="text-align:center;padding:20px;background:var(--primary-l);border-radius:12px;">
+        <div style="font-size:32px;font-weight:700;color:var(--primary);">${state.streak||0}</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:4px;">连续学习天数 🔥</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:var(--green-bg);border-radius:12px;">
+        <div style="font-size:32px;font-weight:700;color:var(--green);">${masteredWords}</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:4px;">已掌握词汇</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:var(--orange-bg);border-radius:12px;">
+        <div style="font-size:32px;font-weight:700;color:var(--orange);">${fuzzyWords + unknownWords}</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:4px;">待巩固词汇</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:var(--purple-bg);border-radius:12px;">
+        <div style="font-size:32px;font-weight:700;color:var(--purple);">${Object.values(state.essayProgress).filter(p=>p.status==='mastered').length}</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:4px;">已掌握作文模板</div>
+      </div>
+    </div>
+  `;
+
+  // Week chart
+  const weekDays = ['日','一','二','三','四','五','六'];
+  const today = new Date();
+  const weekData = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(today);
+    d.setDate(d.getDate()-i);
+    const ds = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const log = state.studyLog[ds] || {};
+    const count = (log.wordsLearned||0)+(log.wordsReviewed||0)+(log.essaysPracticed||0);
+    weekData.push({day:weekDays[d.getDay()],count,date:ds,isToday:ds===todayStr()});
+  }
+  const maxCount = Math.max(...weekData.map(d=>d.count), 1);
+  document.getElementById('weekChart').innerHTML = weekData.map(d=>`
+    <div class="week-bar">
+      <div class="bar-count">${d.count}</div>
+      <div class="bar" style="height:${Math.max(d.count/maxCount*80,4)}px;background:${d.isToday?'var(--purple)':'var(--primary)'};"></div>
+      <div class="bar-label">${d.day}</div>
+    </div>
+  `).join('');
+
+  // Heatmap (30 days)
+  let heatHtml = '';
+  for(let i=29;i>=0;i--){
+    const d = new Date(today);
+    d.setDate(d.getDate()-i);
+    const ds = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const log = state.studyLog[ds] || {};
+    const count = (log.wordsLearned||0)+(log.wordsReviewed||0)+(log.essaysPracticed||0);
+    let level = 0;
+    if(count>0)level=1;
+    if(count>=3)level=2;
+    if(count>=6)level=3;
+    if(count>=10)level=4;
+    heatHtml += `<div class="heat-cell l${level}" title="${ds}: ${count}项">${d.getDate()}</div>`;
+  }
+  document.getElementById('heatmap').innerHTML = heatHtml;
+
+  // Vocab progress
+  const vocabPct = totalWords > 0 ? Math.round(learnedWords/totalWords*100) : 0;
+  const masterPct = totalWords > 0 ? Math.round(masteredWords/totalWords*100) : 0;
+  document.getElementById('vocabProgress').innerHTML = `
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;">
+        <span>学习进度</span><span>${learnedWords}/${totalWords} (${vocabPct}%)</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${vocabPct}%;background:var(--primary);"></div></div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;">
+        <span>掌握进度</span><span>${masteredWords}/${totalWords} (${masterPct}%)</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${masterPct}%;background:var(--green);"></div></div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;">
+      <span style="color:var(--green);">✅ 已掌握 ${masteredWords}</span>
+      <span style="color:var(--orange);">≈ 模糊 ${fuzzyWords}</span>
+      <span style="color:var(--red);">✗ 未掌握 ${unknownWords}</span>
+      <span style="color:var(--text2);">○ 未学 ${unlearned}</span>
+    </div>
+  `;
+
+  // Essay progress
+  document.getElementById('essayProgress').innerHTML = Object.keys(ESSAY_TEMPLATES).map(type=>{
+    const p = state.essayProgress[type] || {};
+    const status = p.status === 'mastered' ? '✅ 已掌握' : p.status === 'practicing' ? '📝 练习中' : '⬜ 未开始';
+    const color = p.status === 'mastered' ? 'var(--green)' : p.status === 'practicing' ? 'var(--orange)' : 'var(--text2)';
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:8px;background:var(--gray-bg);margin-bottom:8px;">
+      <span style="font-weight:500;">${type}</span>
+      <span style="color:${color};font-size:13px;">${status} · 练习${p.practiceCount||0}次</span>
+    </div>`;
+  }).join('');
+}
+
+// ===== Helpers =====
+function logStudy(key,count){
+  const today = todayStr();
+  if(!state.studyLog[today]) state.studyLog[today] = {};
+  state.studyLog[today][key] = (state.studyLog[today][key]||0) + count;
+}
+
+function updateStreak(){
+  const today = todayStr();
+  if(state.lastStudyDate === today) return;
+  if(state.lastStudyDate === dateStr(-1)){
+    state.streak = (state.streak||0) + 1;
+  }else{
+    state.streak = 1;
+  }
+  state.lastStudyDate = today;
+}
+
+function exportData(){
+  const data = {state, wordBank:WORD_BANK.length, exportDate:new Date().toISOString(),version:'1.0'};
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '考研英语助手备份_'+todayStr()+'.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('数据已导出');
+}
+
+function importData(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      if(data.state) state = {...state, ...data.state};
+      saveData();
+      updateStats();
+      renderVocab();
+      renderEssay();
+      renderReview();
+      showToast('数据导入成功');
+    }catch(err){showToast('导入失败：文件格式错误');}
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function escapeHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function escapeAttr(s){return String(s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+
+// ===== Daily Push =====
+const WEEKDAYS_CN = ['周一','周二','周三','周四','周五','周六','周日'];
+const ESSAY_WEEK_MAP = ['建议信','邀请信','道歉信','感谢信','投诉信','建议信','邀请信']; // 5 types rotate over 7 days
+
+let lastPushContent = '';
+
+function getTodayEssayType(){
+  const day = new Date().getDay(); // 0=Sun, 1=Mon...
+  const idx = day === 0 ? 6 : day - 1; // convert to 0=Mon...6=Sun
+  return ESSAY_WEEK_MAP[idx];
+}
+
+function selectWordsForPush(count, source){
+  let pool = [...WORD_BANK];
+  if(source === 'review'){
+    // Prioritize words needing review
+    const needReview = pool.filter(w => {
+      const p = state.wordProgress[w.word];
+      return p && p.status !== 'known' && p.status;
+    });
+    const newWords = pool.filter(w => !state.wordProgress[w.word]);
+    pool = [...needReview, ...newWords];
+  }
+  if(source === 'random'){
+    // Fisher-Yates shuffle
+    for(let i = pool.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+  }
+  // For 'sequential', pool stays in order
+  return pool.slice(0, Math.min(count, pool.length));
+}
+
+function generatePushContent(){
+  const settings = state.pushSettings || {wordCount:30, pushTime:'09:05', wordSource:'random'};
+  const count = settings.wordCount || 30;
+  const source = settings.wordSource || 'random';
+  const words = selectWordsForPush(count, source);
+  const essayType = getTodayEssayType();
+  const template = ESSAY_TEMPLATES[essayType];
+
+  // Format essay for push (plain text with 【】 markers)
+  let essayText = template.text;
+
+  // Build push content
+  let content = '';
+  content += '═══════════════════════════\n';
+  content += '📚 考研英语每日推送\n';
+  content += '📅 ' + todayStr() + ' ' + WEEKDAYS_CN[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1] + '\n';
+  content += '═══════════════════════════\n\n';
+
+  content += '📖 今日词汇（' + words.length + '词）\n';
+  content += '───────────────────────────\n';
+  words.forEach((w, i) => {
+    content += (i+1) + '. ' + w.word + ' ' + w.phonetic + '\n';
+    content += '   ' + w.meaning + '\n';
+    // Strip HTML from example
+    const cleanExample = w.example.replace(/<[^>]+>/g, '').replace(/<span[^>]*>|<\/span>/g, '');
+    content += '   例：' + cleanExample + '\n';
+    content += '   💡 ' + w.tip + '\n\n';
+  });
+
+  content += '═══════════════════════════\n';
+  content += '✍️ 今日作文模板：' + essayType + '\n';
+  content += '═══════════════════════════\n\n';
+  content += essayText + '\n\n';
+
+  content += '───────────────────────────\n';
+  content += '📝 重点词组翻译：\n';
+  template.translations.forEach(t => {
+    content += '• ' + t.phrase + ' — ' + t.meaning + '\n';
+  });
+  content += '\n───────────────────────────\n';
+  content += '💡 提示词背诵法：【】内为重点词组，\n   先看提示词默写全文，再对照原文检查。\n';
+  content += '═══════════════════════════';
+
+  // Save to history
+  if(!state.pushHistory) state.pushHistory = {};
+  state.pushHistory[todayStr()] = {
+    words: words.map(w => w.word),
+    essayType,
+    wordCount: words.length,
+  };
+  saveData();
+
+  return {content, words, essayType, template};
+}
+
+function renderPush(){
+  // Load settings into UI
+  const settings = state.pushSettings || {wordCount:30, pushTime:'09:05', wordSource:'random'};
+  document.getElementById('wordCountSlider').value = settings.wordCount;
+  document.getElementById('wordCountDisplay').textContent = settings.wordCount;
+  document.getElementById('pushTimeSelect').value = settings.pushTime || '09:05';
+  document.getElementById('wordSourceSelect').value = settings.wordSource || 'random';
+
+  // Render essay schedule
+  const todayIdx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+  document.getElementById('essaySchedule').innerHTML = WEEKDAYS_CN.map((day, i) => {
+    const isToday = i === todayIdx;
+    const colors = ['var(--primary)','var(--blue)','var(--orange)','var(--green)','var(--purple)','var(--primary)','var(--blue)'];
+    return `<div class="essay-schedule-item ${isToday?'today':''}" style="${isToday?'':'background:'+colors[i]+'1a;color:'+colors[i]+';'}">
+      <div style="font-weight:600;">${day}</div>
+      <div style="margin-top:4px;font-size:11px;">${ESSAY_WEEK_MAP[i]}</div>
+      ${isToday?'<div style="margin-top:2px;">⬅️今日</div>':''}
+    </div>`;
+  }).join('');
+
+  // Auto-generate preview if today's push exists
+  if(state.pushHistory && state.pushHistory[todayStr()]){
+    generatePushPreview();
+  }
+}
+
+function updateWordCount(val){
+  document.getElementById('wordCountDisplay').textContent = val;
+  if(!state.pushSettings) state.pushSettings = {};
+  state.pushSettings.wordCount = parseInt(val);
+  saveData();
+}
+
+function savePushSettings(){
+  if(!state.pushSettings) state.pushSettings = {};
+  state.pushSettings.wordCount = parseInt(document.getElementById('wordCountSlider').value);
+  state.pushSettings.pushTime = document.getElementById('pushTimeSelect').value;
+  state.pushSettings.wordSource = document.getElementById('wordSourceSelect').value;
+  saveData();
+  showToast('推送设置已保存 ✓');
+}
+
+function generatePushPreview(){
+  const result = generatePushContent();
+  lastPushContent = result.content;
+
+  // Render formatted preview
+  const preview = document.getElementById('pushPreview');
+  let html = '';
+  html += '<div style="font-weight:700;font-size:16px;color:var(--primary);margin-bottom:8px;">📚 考研英语每日推送</div>';
+  html += '<div style="color:var(--text2);font-size:13px;margin-bottom:12px;">📅 ' + todayStr() + ' · ' + result.words.length + '个词汇 + ' + result.essayType + '</div>';
+  html += '<div style="border-top:1px solid var(--border);margin:8px 0;"></div>';
+  html += '<div style="font-weight:600;color:var(--text);margin:8px 0;">📖 今日词汇</div>';
+
+  result.words.forEach((w, i) => {
+    const cleanExample = w.example.replace(/<[^>]+>/g, '');
+    html += '<div style="margin:6px 0;">';
+    html += '<span class="pword">' + (i+1) + '. ' + w.word + '</span> <span style="color:var(--text2);font-size:12px;">' + w.phonetic + '</span>';
+    html += '<div style="color:var(--primary);font-size:13px;">' + w.meaning + '</div>';
+    html += '<span class="pexample">例：' + cleanExample + '</span>';
+    html += '<div style="font-size:12px;color:var(--blue);">💡 ' + w.tip + '</div>';
+    html += '</div>';
+  });
+
+  html += '<div style="border-top:1px solid var(--border);margin:12px 0;"></div>';
+  html += '<div class="pessay-title">✍️ 今日作文：' + result.essayType + '</div>';
+
+  // Show essay with highlighted keys
+  let essayDisplay = result.template.text.replace(/【([^】]+)】/g, '<span class="pkey">$1</span>');
+  html += '<div class="pessay-body">' + essayDisplay.replace(/\n/g, '<br>') + '</div>';
+
+  html += '<div style="margin-top:10px;font-size:13px;color:var(--text2);">📝 重点词组：</div>';
+  result.template.translations.forEach(t => {
+    html += '<div style="font-size:12px;margin:2px 0;">• <span style="color:var(--primary);font-weight:600;">' + t.phrase + '</span> — ' + t.meaning + '</div>';
+  });
+
+  html += '<div style="margin-top:12px;padding:10px;background:#fff;border-radius:8px;font-size:12px;color:var(--text2);">';
+  html += '💡 <strong>提示词背诵法</strong>：【】内为重点词组，先看提示词默写全文，再对照原文检查。';
+  html += '</div>';
+
+  preview.innerHTML = html;
+  showToast('今日推送已生成 📨');
+}
+
+function copyPushContent(){
+  if(!lastPushContent){
+    generatePushPreview();
+  }
+  navigator.clipboard.writeText(lastPushContent).then(() => {
+    showToast('推送内容已复制到剪贴板 📋');
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = lastPushContent;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('推送内容已复制 📋');
+  });
+}
+
+// ===== Init =====
+loadData();
+
+// 自动生成今日推送（如果还没有生成过）
+const today = todayStr();
+if(!state.pushHistory) state.pushHistory = {};
+if(!state.pushHistory[today]){
+  generatePushContent();
+}
+
+const now = new Date();
+const weekdays = ['日','一','二','三','四','五','六'];
+document.getElementById('todayDisplay').textContent =
+  `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 星期${weekdays[now.getDay()]} · 共${WORD_BANK.length}个词汇 · ${Object.keys(ESSAY_TEMPLATES).length}篇作文模板`;
+
+updateStats();
+renderVocab();
+
+// Check overdue on load
+setTimeout(()=>{
+  let overdueCount = 0;
+  Object.values(state.wordProgress).forEach(p=>{
+    if(p.status !== 'known' && p.nextReviewDate && p.nextReviewDate < todayStr()) overdueCount++;
+  });
+  if(overdueCount > 0){
+    showToast(`📖 你有 ${overdueCount} 个词汇需要复习，点击「复习提醒」查看`);
+  }
+}, 1500);
+</script>
+</body>
+</html>

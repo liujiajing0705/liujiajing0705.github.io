@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>佳景 · 作品集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f8fafc;--card:#fff;--text:#0f172a;--text2:#64748b;
+  --border:#e2e8f0;--primary:#6366f1;--primary-d:#4f46e5;--primary-l:#eef2ff;
+  --green:#10b981;--green-bg:#d1fae5;--orange:#f59e0b;--orange-bg:#fef3c7;
+  --purple:#8b5cf6;--purple-bg:#ede9fe;--blue:#3b82f6;--blue-bg:#dbeafe;
+  --radius:12px;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 16px rgba(0,0,0,.06);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#3730a3 100%);
+  color:#fff;padding:60px 24px 48px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle at 30% 50%,rgba(99,102,241,.15) 0%,transparent 50%);
+}
+.hero-avatar{
+  width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+  font-size:32px;border:2px solid rgba(255,255,255,.25);
+}
+.hero h1{font-size:28px;font-weight:700;position:relative;}
+.hero .tagline{font-size:15px;opacity:.8;margin-top:6px;position:relative;}
+.hero .subtitle{font-size:13px;opacity:.6;margin-top:4px;position:relative;}
+.hero-links{display:flex;justify-content:center;gap:12px;margin-top:20px;position:relative;flex-wrap:wrap;}
+.hero-link{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 18px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;color:#fff;text-decoration:none;font-size:13px;transition:.2s;
+}
+.hero-link:hover{background:rgba(255,255,255,.2);}
+
+/* Container */
+.container{max-width:960px;margin:0 auto;padding:0 20px;}
+
+/* Sections */
+.section{padding:40px 0;}
+.section-title{font-size:20px;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:8px;}
+.section-title .bar{width:4px;height:20px;background:var(--primary);border-radius:2px;}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.about-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;
+  box-shadow:var(--shadow);
+}
+.about-card h3{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--primary);}
+.about-card p,.about-card li{font-size:14px;color:var(--text2);line-height:1.7;}
+.about-card ul{list-style:none;padding:0;}
+.about-card li{padding:3px 0;}
+.about-card li::before{content:'▸ ';color:var(--primary);}
+
+/* Skills */
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.skill-tag{
+  padding:4px 12px;border-radius:6px;font-size:12px;font-weight:500;
+}
+.skill-front{background:#dbeafe;color:#1d4ed8;}
+.skill-py{background:#d1fae5;color:#059669;}
+.skill-ai{background:#ede9fe;color:#7c3aed;}
+.skill-tool{background:#fef3c7;color:#d97706;}
+.skill-other{background:#f3f4f6;color:#6b7280;}
+
+/* Project Cards */
+.project-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden;transition:.2s;
+}
+.project-card:hover{box-shadow:var(--shadow-md);border-color:var(--primary);}
+.project-preview{
+  background:var(--gray-bg,#f3f4f6);height:220px;display:flex;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;
+}
+.project-preview img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.project-preview .placeholder{
+  text-align:center;color:var(--text2);font-size:14px;
+}
+.project-body{padding:24px;}
+.project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.project-title{font-size:18px;font-weight:700;}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.project-tag{padding:3px 10px;border-radius:5px;font-size:11px;font-weight:600;}
+
+.project-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px;}
+
+/* Iteration Timeline */
+.iterations{background:var(--primary-l);border-radius:8px;padding:14px 18px;margin-bottom:16px;}
+.iterations h4{font-size:13px;font-weight:600;color:var(--primary);margin-bottom:8px;}
+.iteration-item{font-size:13px;color:var(--text);padding:4px 0;border-bottom:1px solid rgba(99,102,241,.1);}
+.iteration-item:last-child{border-bottom:none;}
+.iteration-item .ver{display:inline-block;background:var(--primary);color:#fff;padding:1px 8px;border-radius:4px;font-size:11px;font-weight:600;margin-right:6px;}
+
+/* AI Usage */
+.ai-usage{
+  background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);
+  border:1px solid #a7f3d0;border-radius:8px;padding:12px 16px;margin-bottom:16px;
+}
+.ai-usage h4{font-size:13px;font-weight:600;color:var(--green);margin-bottom:6px;}
+.ai-usage p{font-size:13px;color:#065f46;line-height:1.6;}
+
+/* Bottom */
+.bottom-actions{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 18px;
+  border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;
+  border:none;cursor:pointer;transition:.2s;
+}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-d);}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2);}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);}
+
+/* Target Job */
+.target-job{
+  background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);
+  border:1px solid #fde68a;border-radius:var(--radius);padding:20px;
+  margin-bottom:24px;
+}
+.target-job h3{font-size:15px;font-weight:600;color:#92400e;margin-bottom:8px;}
+.target-job .match-bar{display:flex;align-items:center;gap:8px;margin:8px 0;}
+.match-bar .bar-bg{flex:1;height:8px;background:#fde68a;border-radius:4px;overflow:hidden;}
+.match-bar .bar-fill{height:100%;background:#f59e0b;border-radius:4px;width:70%;}
+.match-bar span{font-size:13px;font-weight:600;color:#92400e;}
+
+/* Footer */
+.footer{text-align:center;padding:32px 20px;color:var(--text2);font-size:13px;border-top:1px solid var(--border);margin-top:20px;}
+
+/* Responsive */
+@media(max-width:640px){
+  .about-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:24px;}
+  .project-preview{height:180px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-avatar">👨‍💻</div>
+  <h1>佳景</h1>
+  <div class="tagline">AI Native 产品工程师 · AI 应用开发 · 数据产品</div>
+  <div class="subtitle">珠海科技学院 · 智能科学与技术 · 2025届</div>
+  <div class="hero-links">
+    <a class="hero-link" href="https://github.com/liujiajing0705" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a class="hero-link" href="https://liujiajing0705.github.io" target="_blank">🌐 作品集</a>
+    <a class="hero-link" href="mailto:19194202375@163.com">📧 联系我</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- About -->
+<div class="section">
+  <div class="section-title"><span class="bar"></span>关于我</div>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>🎯 求职方向</h3>
+      <ul>
+        <li>AI Native 产品工程师 · AI 应用开发 · AI 工具开发</li>
+        <li>数据产品 · 数据采集 · 数据可视化</li>
+        <li>内容生成工具 · 知识管理产品 · 效率工具设计开发</li>
+        <li>具备产品思维 + 动手能力 + AI 工具深度使用者</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>💡 核心能力</h3>
+      <ul>
+        <li>快速原型：单文件HTML应用开发</li>
+        <li>AI 工具驱动：用AI完成代码、图标、文档</li>
+        <li>迭代思维：从真实需求出发，持续改进</li>
+        <li>文档与复盘：善于记录和总结项目历程</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:16px;">
+    <div class="section-title" style="font-size:16px;margin-bottom:12px;"><span class="bar"></span>技术栈</div>
+    <div class="skills">
+      <span class="skill-tag skill-front">HTML / CSS / JS</span>
+      <span class="skill-tag skill-py">Python</span>
+      <span class="skill-tag skill-ai">Claude / ChatGPT</span>
+      <span class="skill-tag skill-ai">WorkBuddy AI</span>
+      <span class="skill-tag skill-tool">Git</span>
+      <span class="skill-tag skill-tool">Node.js</span>
+      <span class="skill-tag skill-front">SheetJS</span>
+      <span class="skill-tag skill-other">Linux</span>
+      <span class="skill-tag skill-other">数据分析</span>
+      <span class="skill-tag skill-other">LocalStorage</span>
+    </div>
+  </div>
+</div>
+
+<!-- Target Job Alignment -->
+<div class="target-job">
+  <h3>🎯 求职方向：AI 产品 / AI 应用 / 数据产品</h3>
+  <div class="match-bar">
+    <span>能力匹配</span>
+    <div class="bar-bg"><div class="bar-fill"></div></div>
+    <span>AI 驱动开发 · 产品思维 · 快速原型</span>
+  </div>
+  <p style="font-size:14px;color:#92400e;line-height:1.7;">
+    以下 4 个项目覆盖了 AI 辅助教育工具、数据计算工具、知识管理系统、效率产品等多个方向，
+    均为基于真实需求、使用 AI 辅助开发、持续迭代的原型产品，展示了产品敏感度、动手能力和 AI 驱动的工作方式。
+  </p>
+</div>
+
+<!-- Projects -->
+<div class="section">
+  <div class="section-title"><span class="bar"></span>项目作品</div>
+
+  <!-- Project 1: 考研英语助手 -->
+  <div class="project-card">
+    <div class="project-preview" style="background:linear-gradient(135deg,#eef2ff 0%,#ede9fe 100%);">
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:48px;margin-bottom:8px;">📚</div>
+        <div style="font-weight:600;color:var(--primary);">考研英语助手</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px;">词汇 · 作文 · 复习 · 推送 · 统计分析</div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-header">
+        <div class="project-title">考研英语助手</div>
+        <div class="project-tags">
+          <span class="project-tag" style="background:var(--blue-bg);color:#1d4ed8;">教育</span>
+          <span class="project-tag" style="background:var(--purple-bg);color:#7c3aed;">AI辅助</span>
+          <span class="project-tag" style="background:var(--green-bg);color:#059669;">内容生成</span>
+        </div>
+      </div>
+      <div class="project-desc">
+        专为考研英语备考设计的单文件HTML应用。内置108个考研高频词汇，支持艾宾浩斯遗忘曲线自动安排复习；
+        5篇标准应用文模板（建议信/邀请信/道歉信/感谢信/投诉信），独创「提示词背诵法」；
+        每日自动推送功能，按周轮换作文类型；学习统计模块含柱状图+30天热力图。
+      </div>
+
+      <div class="ai-usage">
+        <h4>🤖 AI 使用方式</h4>
+        <p>全程使用 AI 辅助编码：需求讨论→功能设计→代码生成→Bug修复→图标生成→文档撰写。核心功能（词库扩充、推送逻辑、学习统计图表）均由 AI 生成后人工调优。</p>
+      </div>
+
+      <div class="iterations">
+        <h4>📈 迭代记录</h4>
+        <div class="iteration-item"><span class="ver">V1</span> 基础版：60词词库 + 艾宾浩斯复习 + 5篇作文模板</div>
+        <div class="iteration-item"><span class="ver">V2</span> 词库扩充：60词 → 108词，新增记忆提示</div>
+        <div class="iteration-item"><span class="ver">V3</span> 新增每日推送标签页：配置词汇数量/时间/来源，作文周计划可视化，一键生成推送内容</div>
+        <div class="iteration-item"><span class="ver">V4</span> 修复 Bug：引号冲突导致JS解析失败、启动时自动生成今日推送</div>
+      </div>
+
+      <div class="bottom-actions">
+        <a class="btn btn-primary" href="file:///E:/%E8%80%83%E7%A0%94%E5%8A%A9%E6%89%8B/%E8%80%83%E7%A0%94%E8%8B%B1%E8%AF%AD%E5%8A%A9%E6%89%8B.html" target="_blank">🔗 本地打开</a>
+        <a class="btn btn-outline" href="https://github.com/liujiajing0705/liujiajing0705.github.io/tree/main/projects/kaoyan-english" target="_blank">📂 查看源码</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 2: 费用分摊计算器 -->
+  <div class="project-card">
+    <div class="project-preview" style="background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);">
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:48px;margin-bottom:8px;">🧮</div>
+        <div style="font-weight:600;color:var(--green);">费用分摊计算器</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px;">电梯加装 · 物业费 · 多方式分摊</div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-header">
+        <div class="project-title">费用分摊计算器</div>
+        <div class="project-tags">
+          <span class="project-tag" style="background:var(--green-bg);color:#059669;">工具</span>
+          <span class="project-tag" style="background:var(--purple-bg);color:#7c3aed;">AI辅助</span>
+          <span class="project-tag" style="background:var(--orange-bg);color:#d97706;">Excel</span>
+        </div>
+      </div>
+      <div class="project-desc">
+        电梯加装费用分摊的浏览器工具。支持系数法、平摊法、系数面积法三种分摊方式；
+        动态添加房号和费用项；同楼层多房号 chip 选择；楼层小计行；离线导出 Excel 和 PDF。
+        基于真实项目（金鱼街18号、百荣园44号、海日苑）的实际需求持续迭代。
+      </div>
+
+      <div class="ai-usage">
+        <h4>🤖 AI 使用方式</h4>
+        <p>通过 AI 对话逐步迭代功能，每次真实使用后反馈需求→AI 生成新版本→测试验证。AI 还生成了应用图标。整个过程展示了从真实场景发现问题、设计解决方案、AI辅助实现、持续迭代的完整产品流程。</p>
+      </div>
+
+      <div class="iterations">
+        <h4>📈 迭代记录（4轮，展示产品迭代能力）</h4>
+        <div class="iteration-item"><span class="ver">V1</span> 基本功能：系数法/平摊法，动态添加房号和费用项，导出 Excel & PDF</div>
+        <div class="iteration-item"><span class="ver">V2</span> 楼层/房号改为下拉选择，自动生成完整房号</div>
+        <div class="iteration-item"><span class="ver">V3</span> 房号改为多选 chip，删除签名栏，增加楼层小计行</div>
+        <div class="iteration-item"><span class="ver">V4</span> 新增系数面积法（参考百荣园44号分摊表），SheetJS 内嵌实现完全离线版</div>
+      </div>
+
+      <div class="bottom-actions">
+        <a class="btn btn-primary" href="file:///E:/%E5%88%86%E6%91%8A%E8%AE%A1%E7%AE%97%E8%87%AA%E5%8A%A8%E5%8C%96%E6%96%B9%E6%B3%95/fee_calculator.html" target="_blank">🔗 本地打开</a>
+        <a class="btn btn-outline" href="https://github.com/liujiajing0705/liujiajing0705.github.io/tree/main/projects/fee-calculator" target="_blank">📂 查看源码</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 3: 电梯项目文档管理系统 -->
+  <div class="project-card">
+    <div class="project-preview" style="background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);">
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:48px;margin-bottom:8px;">📋</div>
+        <div style="font-weight:600;color:#d97706;">电梯项目文档管理系统</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px;">知识管理 · 项目进度 · 文档清单</div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-header">
+        <div class="project-title">电梯加装项目文档管理系统</div>
+        <div class="project-tags">
+          <span class="project-tag" style="background:var(--orange-bg);color:#d97706;">知识管理</span>
+          <span class="project-tag" style="background:var(--blue-bg);color:#1d4ed8;">项目管理</span>
+        </div>
+      </div>
+      <div class="project-desc">
+        电梯加装项目的全流程文档管理工具。支持多项目管理（卡片式展示+进度条），
+        内置9大分类45项标准文档清单；状态追踪（未开始/进行中/已完成/已提交/已审批）；
+        进度统计、时间线、JSON导入导出。新建项目自动生成全套文档清单。
+      </div>
+
+      <div class="ai-usage">
+        <h4>🤖 AI 使用方式</h4>
+        <p>需求来源于实际工作（整理电梯加装投标文件），AI 辅助完成全部编码，
+          包括:9大文档分类体系设计、进度统计逻辑、项目CRUD、数据持久化。</p>
+      </div>
+
+      <div class="bottom-actions">
+        <a class="btn btn-primary" href="file:///E:/%E5%88%86%E6%91%8A%E8%AE%A1%E7%AE%97%E8%87%AA%E5%8A%A8%E5%8C%96%E6%96%B9%E6%B3%95/%E7%94%B5%E6%A2%AF%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F.html" target="_blank">🔗 本地打开</a>
+        <a class="btn btn-outline" href="https://github.com/liujiajing0705/liujiajing0705.github.io/tree/main/projects/elevator-doc" target="_blank">📂 查看源码</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 4: 日程待办提醒 -->
+  <div class="project-card">
+    <div class="project-preview" style="background:linear-gradient(135deg,#dbeafe 0%,#bfdbfe 100%);">
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:48px;margin-bottom:8px;">📅</div>
+        <div style="font-weight:600;color:#1d4ed8;">日程待办提醒系统</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px;">任务 · 日历 · 子任务 · 重复</div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-header">
+        <div class="project-title">日程待办提醒系统</div>
+        <div class="project-tags">
+          <span class="project-tag" style="background:var(--blue-bg);color:#1d4ed8;">效率</span>
+          <span class="project-tag" style="background:var(--green-bg);color:#059669;">完整产品</span>
+        </div>
+      </div>
+      <div class="project-desc">
+        功能完善的日程待办工具。任务CRUD、三级优先级（高/中/低）、自定义分类管理、
+        日历视图（月历展示+颜色标记）、子任务进度条、重复任务（每天/每周/每月）、
+        自定义标签、全文搜索、逾期自动提醒、JSON导入导出备份。
+      </div>
+
+      <div class="ai-usage">
+        <h4>🤖 AI 使用方式</h4>
+        <p>AI 全程辅助编码，从数据结构设计到UI布局。AI 生成应用图标并创建桌面快捷方式。</p>
+      </div>
+
+      <div class="bottom-actions">
+        <a class="btn btn-primary" href="file:///E:/%E6%97%A5%E7%A8%8B%E5%BE%85%E5%8A%9E%E6%8F%90%E9%86%92/%E6%97%A5%E7%A8%8B%E5%BE%85%E5%8A%9E%E6%8F%90%E9%86%92.html" target="_blank">🔗 本地打开</a>
+        <a class="btn btn-outline" href="https://github.com/liujiajing0705/liujiajing0705.github.io/tree/main/projects/todo-scheduler" target="_blank">📂 查看源码</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact -->
+<div class="section" style="text-align:center;">
+  <div class="section-title" style="justify-content:center;"><span class="bar"></span>联系我</div>
+  <p style="color:var(--text2);font-size:14px;margin-bottom:16px;">
+    欢迎联系我获取项目源码或了解更多信息
+  </p>
+  <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="mailto:19194202375@163.com">📧 发送邮件</a>
+    <a class="btn btn-outline" href="https://github.com/liujiajing0705" target="_blank">💻 GitHub</a>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  佳景 · 作品集 · 2026
+</div>
+
+</body>
+</html>

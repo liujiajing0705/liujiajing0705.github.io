@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电梯加装项目文档管理系统</title>
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --info: #0ea5e9;
+  --info-light: #e0f2fe;
+  --purple: #7c3aed;
+  --purple-light: #ede9fe;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: "Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px;
+}
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header h1 { font-size: 24px; font-weight: 700; color: var(--primary-dark); }
+.header p { color: var(--text-light); font-size: 13px; margin-top: 4px; }
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Buttons */
+.btn {
+  padding: 8px 16px; border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all .2s; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { background: #15803d; }
+.btn-danger { background: #fee2e2; color: var(--danger); }
+.btn-danger:hover { background: #fecaca; }
+.btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-sm { padding: 4px 10px; font-size: 13px; }
+.btn-icon { padding: 4px 8px; font-size: 16px; border-radius: 6px; }
+
+/* Card */
+.card {
+  background: var(--card); border-radius: 12px; padding: 20px;
+  margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.card-title {
+  font-size: 16px; font-weight: 700; margin-bottom: 16px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* Stats Bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px; margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--card); border-radius: 10px; padding: 16px;
+  text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.stat-card .num { font-size: 28px; font-weight: 700; }
+.stat-card .label { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+/* Project Cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+.project-card {
+  background: var(--card); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08); cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  border: 2px solid transparent;
+}
+.project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+.project-card.selected { border-color: var(--primary); }
+.project-header {
+  padding: 16px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+}
+.project-header .name { font-size: 16px; font-weight: 700; }
+.project-header .addr { font-size: 12px; opacity: 0.85; margin-top: 3px; }
+.project-body { padding: 16px 20px; }
+.progress-bar {
+  height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin: 8px 0;
+}
+.progress-fill {
+  height: 100%; border-radius: 4px; transition: width .5s ease;
+}
+.progress-text {
+  display: flex; justify-content: space-between; font-size: 12px; color: var(--text-light);
+}
+.project-meta {
+  display: flex; gap: 12px; margin-top: 10px; font-size: 12px; flex-wrap: wrap;
+}
+.meta-item { display: flex; align-items: center; gap: 4px; color: var(--text-light); }
+.status-badge {
+  padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;
+}
+
+/* Status colors */
+.s-not-started { background: #f1f5f9; color: #64748b; }
+.s-in-progress { background: var(--info-light); color: #0369a1; }
+.s-completed { background: var(--success-light); color: #166534; }
+.s-submitted { background: var(--warning-light); color: #92400e; }
+.s-approved { background: var(--purple-light); color: #5b21b6; }
+
+.s-not-started-dot { background: #94a3b8; }
+.s-in-progress-dot { background: var(--info); }
+.s-completed-dot { background: var(--success); }
+.s-submitted-dot { background: var(--warning); }
+.s-approved-dot { background: var(--purple); }
+
+/* Modal */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 16px; padding: 0;
+  width: 100%; max-width: 900px; max-height: 90vh; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.modal-header {
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+}
+.modal-header h2 { font-size: 18px; font-weight: 700; color: var(--primary-dark); }
+.modal-body { padding: 24px; overflow-y: auto; flex: 1; }
+.modal-footer {
+  padding: 16px 24px; border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 10px; flex-shrink: 0;
+}
+
+/* Form */
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--text-light); margin-bottom: 5px; }
+.form-group input, .form-group select, .form-group textarea {
+  padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: 14px; font-family: inherit; background: #fff;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--primary);
+}
+.form-group textarea { resize: vertical; min-height: 60px; }
+
+/* Document Categories */
+.doc-section { margin-bottom: 20px; }
+.doc-section-title {
+  font-size: 14px; font-weight: 700; color: var(--text);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+}
+.doc-list { display: flex; flex-direction: column; gap: 8px; }
+.doc-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; background: #f8fafc; border-radius: 8px;
+  border: 1px solid var(--border); transition: all .2s;
+}
+.doc-item:hover { border-color: var(--primary-light); }
+.doc-name { flex: 1; font-size: 14px; }
+.doc-status-select {
+  padding: 4px 10px; border: 1.5px solid var(--border); border-radius: 6px;
+  font-size: 13px; font-family: inherit; cursor: pointer; background: #fff;
+}
+.doc-note {
+  width: 100%; margin-top: 6px; padding: 6px 10px;
+  border: 1px dashed var(--border); border-radius: 6px;
+  font-size: 12px; color: var(--text-light); background: #fff;
+  resize: vertical; min-height: 30px;
+}
+.doc-actions { display: flex; gap: 4px; }
+.doc-add-row { display: flex; gap: 8px; margin-top: 8px; }
+.doc-add-input {
+  flex: 1; padding: 6px 10px; border: 1.5px solid var(--border);
+  border-radius: 6px; font-size: 13px;
+}
+
+/* Detail View */
+.detail-view { display: none; }
+.detail-view.show { display: block; }
+.dashboard-view { display: block; }
+.dashboard-view.hide { display: none; }
+
+.detail-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.detail-title { font-size: 20px; font-weight: 700; color: var(--primary-dark); }
+
+/* Category progress */
+.cat-progress {
+  display: flex; align-items: center; gap: 6px;
+  margin-left: auto; font-size: 12px; color: var(--text-light);
+}
+.cat-progress .bar {
+  width: 60px; height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;
+}
+.cat-progress .bar-fill { height: 100%; border-radius: 3px; }
+
+/* Tabs */
+.tabs {
+  display: flex; gap: 4px; margin-bottom: 16px;
+  border-bottom: 2px solid var(--border); padding-bottom: 0;
+}
+.tab {
+  padding: 8px 16px; font-size: 14px; font-weight: 600;
+  cursor: pointer; border: none; background: none; color: var(--text-light);
+  border-bottom: 2px solid transparent; margin-bottom: -2px; font-family: inherit;
+  transition: all .2s;
+}
+.tab:hover { color: var(--primary); }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Empty state */
+.empty-state {
+  text-align: center; padding: 60px 20px; color: var(--text-light);
+}
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border);
+}
+.timeline-item { position: relative; padding-bottom: 20px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -20px; top: 4px; width: 10px; height: 10px;
+  border-radius: 50%; border: 2px solid var(--primary); background: #fff;
+}
+.timeline-item .date { font-size: 12px; color: var(--text-light); }
+.timeline-item .title { font-size: 14px; font-weight: 600; }
+.timeline-item .desc { font-size: 13px; color: var(--text-light); margin-top: 2px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .project-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal { max-height: 95vh; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1>🏗️ 电梯加装项目文档管理系统</h1>
+      <p>项目进度追踪 · 文档清单管理 · 数据本地存储</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="openProjectModal()">+ 新建项目</button>
+      <button class="btn btn-outline" onclick="exportData()">📥 导出数据</button>
+      <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">📤 导入数据</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar" id="statsBar"></div>
+
+  <!-- Dashboard View -->
+  <div class="dashboard-view" id="dashboardView">
+    <div class="project-grid" id="projectGrid"></div>
+  </div>
+
+  <!-- Detail View -->
+  <div class="detail-view" id="detailView">
+    <div class="detail-header">
+      <button class="btn btn-outline btn-sm" onclick="showDashboard()">← 返回列表</button>
+      <span class="detail-title" id="detailTitle"></span>
+      <span class="status-badge" id="detailStatus"></span>
+      <div style="margin-left:auto; display:flex; gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="editProject()">✏️ 编辑</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteProject()">🗑️ 删除</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('docs')">📄 文档清单</button>
+      <button class="tab" onclick="switchTab('progress')">📊 进度概况</button>
+      <button class="tab" onclick="switchTab('timeline')">📅 时间线</button>
+    </div>
+
+    <div class="tab-content active" id="tab-docs">
+      <div id="docSections"></div>
+    </div>
+
+    <div class="tab-content" id="tab-progress">
+      <div class="card">
+        <div class="card-title">📊 文档完成进度</div>
+        <div id="progressContent"></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-timeline">
+      <div class="card">
+        <div class="card-title">📅 项目时间线</div>
+        <div class="timeline" id="timelineContent"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-header">
+      <h2 id="projectModalTitle">新建项目</h2>
+      <button class="btn btn-icon" onclick="closeProjectModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="projectId">
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>项目名称 *</label>
+          <input type="text" id="pName" placeholder="例：海日苑一期电梯加装">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>楼栋地址</label>
+          <input type="text" id="pAddr" placeholder="例：广州市海珠区海日苑一期">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>项目状态</label>
+          <select id="pStatus">
+            <option value="not-started">未启动</option>
+            <option value="in-progress">进行中</option>
+            <option value="completed">已竣工</option>
+            <option value="submitted">已提交报建</option>
+            <option value="approved">审批通过</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>楼层数</label>
+          <input type="number" id="pFloors" placeholder="例：9">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>开工日期</label>
+          <input type="date" id="pStartDate">
+        </div>
+        <div class="form-group">
+          <label>预计竣工</label>
+          <input type="date" id="pEndDate">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>备注</label>
+          <textarea id="pNote" placeholder="项目说明、特殊要求等"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeProjectModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveProject()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Document Category Templates =====
+const DOC_CATEGORIES = [
+  {
+    name: '前期筹备', icon: '📋',
+    docs: ['业主同意书', '加装意向书', '产权证明复印件', '业主委托书', '业委会决议']
+  },
+  {
+    name: '报建审批', icon: '🏛️',
+    docs: ['规划许可证', '施工许可证', '消防审批文件', '审批公示材料', '街道办备案']
+  },
+  {
+    name: '设计方案', icon: '📐',
+    docs: ['建筑设计图', '结构计算书', '电梯选型方案', '施工图纸', '设计审查意见']
+  },
+  {
+    name: '招标投标', icon: '📑',
+    docs: ['招标文件', '投标报价文件', '技术配置响应文件', '施工组织设计', '评标报告']
+  },
+  {
+    name: '合同协议', icon: '✍️',
+    docs: ['施工合同', '设备采购合同', '监理合同', '安全责任书']
+  },
+  {
+    name: '施工管理', icon: '🚧',
+    docs: ['施工进度计划', '安全施工方案', '质量监督记录', '隐蔽工程记录', '施工日志']
+  },
+  {
+    name: '竣工验收', icon: '✅',
+    docs: ['电梯设备验收单', '竣工验收报告', '消防验收意见', '特种设备使用登记']
+  },
+  {
+    name: '资金分摊', icon: '💰',
+    docs: ['分摊计算表', '业主分摊协议', '收款记录', '资金使用明细']
+  },
+  {
+    name: '维保服务', icon: '🔧',
+    docs: ['售后维保方案', '维保服务承诺书', '维保合同', '年度检验报告']
+  }
+];
+
+const STATUS_LABELS = {
+  'not-started': '未启动', 'in-progress': '进行中',
+  'completed': '已竣工', 'submitted': '已提交', 'approved': '审批通过'
+};
+const STATUS_CLASSES = {
+  'not-started': 's-not-started', 'in-progress': 's-in-progress',
+  'completed': 's-completed', 'submitted': 's-submitted', 'approved': 's-approved'
+};
+const STATUS_DOT_CLASSES = {
+  'not-started': 's-not-started-dot', 'in-progress': 's-in-progress-dot',
+  'completed': 's-completed-dot', 'submitted': 's-submitted-dot', 'approved': 's-approved-dot'
+};
+
+const DOC_STATUS_LABELS = {
+  'pending': '未开始', 'working': '进行中', 'done': '已完成', 'submitted': '已提交', 'approved': '已审批'
+};
+const DOC_STATUS_CLASSES = {
+  'pending': 's-not-started', 'working': 's-in-progress', 'done': 's-completed',
+  'submitted': 's-submitted', 'approved': 's-approved'
+};
+
+// ===== Data =====
+let projects = [];
+let currentProjectId = null;
+let currentTab = 'docs';
+
+// ===== Storage =====
+const STORAGE_KEY = 'elevator_doc_manager';
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) projects = JSON.parse(raw);
+  } catch(e) { projects = []; }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+}
+
+function genId() {
+  return Date.now().toString(36) + Math.random().toString(36).substr(2,5);
+}
+
+// ===== Create default docs for new project =====
+function createDefaultDocs() {
+  let docs = [];
+  DOC_CATEGORIES.forEach(cat => {
+    cat.docs.forEach(docName => {
+      docs.push({
+        id: genId(),
+        category: cat.name,
+        name: docName,
+        status: 'pending',
+        note: ''
+      });
+    });
+  });
+  return docs;
+}
+
+// ===== Dashboard =====
+function renderDashboard() {
+  const grid = document.getElementById('projectGrid');
+  const statsBar = document.getElementById('statsBar');
+
+  // Stats
+  const totalProjects = projects.length;
+  const inProgress = projects.filter(p => p.status === 'in-progress' || p.status === 'submitted').length;
+  const completed = projects.filter(p => p.status === 'completed' || p.status === 'approved').length;
+  let totalDocs = 0, doneDocs = 0;
+  projects.forEach(p => {
+    if (p.docs) {
+      totalDocs += p.docs.length;
+      doneDocs += p.docs.filter(d => d.status === 'done' || d.status === 'submitted' || d.status === 'approved').length;
+    }
+  });
+  const completionRate = totalDocs > 0 ? Math.round(doneDocs / totalDocs * 100) : 0;
+
+  statsBar.innerHTML = `
+    <div class="stat-card"><div class="num" style="color:var(--primary);">${totalProjects}</div><div class="label">项目总数</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--info);">${inProgress}</div><div class="label">进行中</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--success);">${completed}</div><div class="label">已竣工/审批</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--warning);">${doneDocs}/${totalDocs}</div><div class="label">文档完成</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--purple);">${completionRate}%</div><div class="label">总体完成率</div></div>
+  `;
+
+  // Project cards
+  if (projects.length === 0) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="icon">🏗️</div><p>暂无项目，点击右上角"新建项目"开始</p></div>';
+    return;
+  }
+
+  grid.innerHTML = projects.map(p => {
+    const docs = p.docs || [];
+    const total = docs.length;
+    const done = docs.filter(d => d.status === 'done' || d.status === 'submitted' || d.status === 'approved').length;
+    const rate = total > 0 ? Math.round(done / total * 100) : 0;
+    const barColor = rate === 100 ? 'var(--success)' : rate >= 50 ? 'var(--info)' : 'var(--warning)';
+
+    return `
+      <div class="project-card" onclick="openProject('${p.id}')">
+        <div class="project-header">
+          <div class="name">${escapeHtml(p.name)}</div>
+          ${p.address ? `<div class="addr">📍 ${escapeHtml(p.address)}</div>` : ''}
+        </div>
+        <div class="project-body">
+          <div class="progress-text">
+            <span>文档完成进度</span>
+            <span>${done}/${total} (${rate}%)</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${rate}%;background:${barColor};"></div>
+          </div>
+          <div class="project-meta">
+            <span class="status-badge ${STATUS_CLASSES[p.status]||'s-not-started'}">${STATUS_LABELS[p.status]||'未启动'}</span>
+            ${p.floors ? `<span class="meta-item">🏢 ${p.floors}层</span>` : ''}
+            ${p.startDate ? `<span class="meta-item">📅 ${p.startDate}</span>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ===== Project Detail =====
+function openProject(id) {
+  currentProjectId = id;
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+
+  document.getElementById('dashboardView').classList.add('hide');
+  document.getElementById('detailView').classList.add('show');
+  document.getElementById('detailTitle').textContent = p.name;
+  const sb = document.getElementById('detailStatus');
+  sb.className = 'status-badge ' + (STATUS_CLASSES[p.status]||'s-not-started');
+  sb.textContent = STATUS_LABELS[p.status]||'未启动';
+
+  switchTab('docs');
+}
+
+function showDashboard() {
+  document.getElementById('detailView').classList.remove('show');
+  document.getElementById('dashboardView').classList.remove('hide');
+  currentProjectId = null;
+  renderDashboard();
+}
+
+// ===== Tabs =====
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+
+  if (tab === 'docs') renderDocSections();
+  else if (tab === 'progress') renderProgress();
+  else if (tab === 'timeline') renderTimeline();
+}
+
+// ===== Document Sections =====
+function renderDocSections() {
+  const p = projects.find(x => x.id === currentProjectId);
+  if (!p) return;
+  const docs = p.docs || [];
+  const container = document.getElementById('docSections');
+
+  let html = '';
+  DOC_CATEGORIES.forEach(cat => {
+    const catDocs = docs.filter(d => d.category === cat.name);
+    if (catDocs.length === 0) return;
+    const done = catDocs.filter(d => d.status === 'done' || d.status === 'submitted' || d.status === 'approved').length;
+    const rate = catDocs.length > 0 ? Math.round(done / catDocs.length * 100) : 0;
+    const barColor = rate === 100 ? 'var(--success)' : rate >= 50 ? 'var(--info)' : 'var(--warning)';
+
+    html += `<div class="card doc-section">
+      <div class="doc-section-title">
+        <span>${cat.icon}</span> ${cat.name}
+        <span class="cat-progress">
+          <span>${done}/${catDocs.length}</span>
+          <span class="bar"><span class="bar-fill" style="width:${rate}%;background:${barColor};"></span></span>
+        </span>
+      </div>
+      <div class="doc-list">`;
+
+    catDocs.forEach(doc => {
+      html += renderDocItem(doc);
+    });
+
+    // Add custom doc input
+    html += `
+      </div>
+      <div class="doc-add-row">
+        <input type="text" class="doc-add-input" placeholder="+ 添加自定义文档..." id="addDoc_${cat.name}"
+          onkeydown="if(event.key==='Enter'){addCustomDoc('${cat.name}');}">
+        <button class="btn btn-outline btn-sm" onclick="addCustomDoc('${cat.name}')">添加</button>
+      </div>
+    </div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function renderDocItem(doc) {
+  return `
+    <div class="doc-item">
+      <span class="doc-name">${escapeHtml(doc.name)}</span>
+      <select class="doc-status-select" onchange="updateDocStatus('${doc.id}', this.value)" style="color:var(--text);">
+        <option value="pending" ${doc.status==='pending'?'selected':''}>未开始</option>
+        <option value="working" ${doc.status==='working'?'selected':''}>进行中</option>
+        <option value="done" ${doc.status==='done'?'selected':''}>已完成</option>
+        <option value="submitted" ${doc.status==='submitted'?'selected':''}>已提交</option>
+        <option value="approved" ${doc.status==='approved'?'selected':''}>已审批</option>
+      </select>
+      <button class="btn btn-icon btn-danger" onclick="removeDoc('${doc.id}')" title="删除">✕</button>
+      <textarea class="doc-note" placeholder="备注..." onchange="updateDocNote('${doc.id}', this.value)">${escapeHtml(doc.note||'')}</textarea>
+    </div>
+  `;
+}
+
+function updateDocStatus(docId, status) {
+  const p = projects.find(x => x.id === currentProjectId);
+  if (!p) return;
+  const doc = (p.docs||[]).find(d => d.id === docId);
+  if (doc) { doc.status = status; saveData(); renderDocSections(); }
+}
+
+function updateDocNote(docId, note) {
+  const p = projects.find(x => x.id === currentProjectId);
+  if (!p) return;
+  const doc = (p.docs||[]).find(d => d.id === docId);
+  if (doc) { doc.note = note; saveData(); }
+}
+
+function removeDoc(docId) {
+  if (!confirm('确定删除此文档条目？')) return;
+  const p = projects.find(x => x.id === currentProjectId);
+  if (!p) return;
+  p.docs = (p.docs||[]).filter(d => d.id !== docId);
+  saveData();
+  renderDocSections();
+}
+
+function addCustomDoc(category) {
+  const input = document.getElementById('addDoc_' + category);
+  if (!input || !input.value.trim()) return;
+  const p = projects.find(x => x.id === currentProjectId);
+  if (!p) return;
+  p.docs.push({ id: genId(), category, name: input.value.trim(), status: 'pending', note: '' });
+  saveData();
+  renderDocSections();
+}
+
+// ===== Progress Tab =====
+function renderProgress() {
+  const p = projects.find(x => x.id === currentProjectId);
+  if (!p) return;
+  const docs = p.docs || [];
+  const container = document.getElementById('progressContent');
+
+  // Overall stats
+  const total = docs.length;
+  const done = docs.filter(d => d.status === 'done').length;
+  const submitted = docs.filter(d => d.status === 'submitted').length;
+  const approved = docs.filter(d => d.status === 'approved').length;
+  const working = docs.filter(d => d.status === 'working').length;
+  const pending = docs.filter(d => d.status === 'pending').length;
+  const rate = total > 0 ? Math.round((done + submitted + approved) / total * 100) : 0;
+
+  let html = `
+    <div class="stats-bar" style="margin-bottom:16px;">
+      <div class="stat-card"><div class="num" style="color:var(--success);">${done}</div><div class="label">已完成</div></div>
+      <div class="stat-card"><div class="num" style="color:var(--warning);">${submitted}</div><div class="label">已提交</div></div>
+      <div class="stat-card"><div class="num" style="color:var(--purple);">${approved}</div><div class="label">已审批</div></div>
+      <div class="stat-card"><div class="num" style="color:var(--info);">${working}</div><div class="label">进行中</div></div>
+      <div class="stat-card"><div class="num" style="color:#94a3b8;">${pending}</div><div class="label">未开始</div></div>
+      <div class="stat-card"><div class="num" style="color:var(--primary);">${rate}%</div><div class="label">完成率</div></div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div class="progress-text" style="margin-bottom:6px;"><span>总体进度</span><span>${rate}%</span></div>
+      <div class="progress-bar" style="height:14px;">
+        <div class="progress-fill" style="width:${rate}%;background:linear-gradient(90deg,var(--info),var(--success));"></div>
+      </div>
+    </div>
+  `;
+
+  // Per-category breakdown
+  html += '<div style="margin-top:20px;">';
+  DOC_CATEGORIES.forEach(cat => {
+    const catDocs = docs.filter(d => d.category === cat.name);
+    if (catDocs.length === 0) return;
+    const catDone = catDocs.filter(d => d.status === 'done' || d.status === 'submitted' || d.status === 'approved').length;
+    const catRate = catDocs.length > 0 ? Math.round(catDone / catDocs.length * 100) : 0;
+    const barColor = catRate === 100 ? 'var(--success)' : catRate >= 50 ? 'var(--info)' : 'var(--warning)';
+
+    html += `
+      <div style="margin-bottom:12px;">
+        <div class="progress-text" style="margin-bottom:4px;">
+          <span>${cat.icon} ${cat.name}</span>
+          <span>${catDone}/${catDocs.length} (${catRate}%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:${catRate}%;background:${barColor};"></div>
+        </div>
+      </div>
+    `;
+  });
+  html += '</div>';
+
+  // Pending docs list
+  const pendingDocs = docs.filter(d => d.status === 'pending' || d.status === 'working');
+  if (pendingDocs.length > 0) {
+    html += '<div class="card" style="margin-top:16px;"><div class="card-title">⚠️ 待处理文档</div><div class="doc-list">';
+    pendingDocs.forEach(d => {
+      html += `<div class="doc-item"><span class="doc-name">${escapeHtml(d.name)}</span>
+        <span class="status-badge ${DOC_STATUS_CLASSES[d.status]||'s-not-started'}">${DOC_STATUS_LABELS[d.status]||'未开始'}</span></div>`;
+    });
+    html += '</div></div>';
+  }
+
+  container.innerHTML = html;
+}
+
+// ===== Timeline Tab =====
+function renderTimeline() {
+  const p = projects.find(x => x.id === currentProjectId);
+  if (!p) return;
+  const container = document.getElementById('timelineContent');
+
+  let items = [];
+  if (p.startDate) items.push({ date: p.startDate, title: '项目启动', desc: '开工日期' });
+  if (p.endDate) items.push({ date: p.endDate, title: '预计竣工', desc: '计划竣工日期' });
+
+  // Key doc milestones
+  (p.docs||[]).forEach(d => {
+    if (d.status === 'approved') {
+      items.push({ date: '', title: `✅ ${d.name} 已审批`, desc: d.category });
+    } else if (d.status === 'submitted') {
+      items.push({ date: '', title: `📤 ${d.name} 已提交`, desc: d.category });
+    } else if (d.status === 'done') {
+      items.push({ date: '', title: `✔️ ${d.name} 已完成`, desc: d.category });
+    }
+  });
+
+  items.sort((a,b) => (a.date||'9999') > (b.date||'9999') ? 1 : -1);
+
+  if (items.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">📅</div><p>暂无时间线记录</p></div>';
+    return;
+  }
+
+  container.innerHTML = items.map(item => `
+    <div class="timeline-item">
+      <div class="date">${item.date || '进行中'}</div>
+      <div class="title">${escapeHtml(item.title)}</div>
+      <div class="desc">${escapeHtml(item.desc)}</div>
+    </div>
+  `).join('');
+}
+
+// ===== Project Modal =====
+function openProjectModal(projectId) {
+  const modal = document.getElementById('projectModal');
+  document.getElementById('projectId').value = projectId || '';
+  document.getElementById('projectModalTitle').textContent = projectId ? '编辑项目' : '新建项目';
+
+  if (projectId) {
+    const p = projects.find(x => x.id === projectId);
+    if (p) {
+      document.getElementById('pName').value = p.name || '';
+      document.getElementById('pAddr').value = p.address || '';
+      document.getElementById('pStatus').value = p.status || 'not-started';
+      document.getElementById('pFloors').value = p.floors || '';
+      document.getElementById('pStartDate').value = p.startDate || '';
+      document.getElementById('pEndDate').value = p.endDate || '';
+      document.getElementById('pNote').value = p.note || '';
+    }
+  } else {
+    document.getElementById('pName').value = '';
+    document.getElementById('pAddr').value = '';
+    document.getElementById('pStatus').value = 'not-started';
+    document.getElementById('pFloors').value = '';
+    document.getElementById('pStartDate').value = '';
+    document.getElementById('pEndDate').value = '';
+    document.getElementById('pNote').value = '';
+  }
+
+  modal.classList.add('show');
+}
+
+function closeProjectModal() {
+  document.getElementById('projectModal').classList.remove('show');
+}
+
+function saveProject() {
+  const id = document.getElementById('projectId').value;
+  const name = document.getElementById('pName').value.trim();
+  if (!name) { alert('请输入项目名称！'); return; }
+
+  const data = {
+    name,
+    address: document.getElementById('pAddr').value.trim(),
+    status: document.getElementById('pStatus').value,
+    floors: document.getElementById('pFloors').value,
+    startDate: document.getElementById('pStartDate').value,
+    endDate: document.getElementById('pEndDate').value,
+    note: document.getElementById('pNote').value.trim()
+  };
+
+  if (id) {
+    const p = projects.find(x => x.id === id);
+    if (p) { Object.assign(p, data); }
+  } else {
+    const newP = { id: genId(), ...data, docs: createDefaultDocs(), createdAt: new Date().toISOString() };
+    projects.push(newP);
+    currentProjectId = newP.id;
+  }
+
+  saveData();
+  closeProjectModal();
+
+  if (currentProjectId && document.getElementById('detailView').classList.contains('show')) {
+    openProject(currentProjectId);
+  } else {
+    renderDashboard();
+  }
+}
+
+function editProject() {
+  if (currentProjectId) openProjectModal(currentProjectId);
+}
+
+function deleteProject() {
+  if (!currentProjectId) return;
+  if (!confirm('确定删除此项目及其所有文档记录？此操作不可恢复！')) return;
+  projects = projects.filter(p => p.id !== currentProjectId);
+  saveData();
+  showDashboard();
+}
+
+// ===== Export / Import =====
+function exportData() {
+  if (projects.length === 0) { alert('暂无数据可导出！'); return; }
+  const data = JSON.stringify(projects, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `电梯项目文档管理_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) { alert('数据格式错误：应为项目数组！'); return; }
+      if (confirm(`即将导入 ${data.length} 个项目数据，是否覆盖现有数据？\n（点击"取消"则合并到现有数据）`)) {
+        projects = data;
+      } else {
+        projects = projects.concat(data);
+      }
+      saveData();
+      renderDashboard();
+      alert('导入成功！');
+    } catch(err) {
+      alert('导入失败：文件格式错误！');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ===== Utility =====
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ===== Init =====
+loadData();
+renderDashboard();
+</script>
+</body>
+</html>
