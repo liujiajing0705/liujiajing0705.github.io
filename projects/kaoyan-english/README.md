@@ -18,12 +18,14 @@ kaoyan-english/
 ├── 考研英语助手.html   (主程序)
 ├── words_extra.js       (9353 扩展词汇，含例句/翻译/记忆提示)
 ├── rag_app.py           (Python RAG 问答系统)
+├── agent_app.py         (Python AI Agent 系统：LangChain + DeepSeek)
 └── README.md
 ```
 
 ## 技术
 
-- HTML/CSS/JS + Python（RAG）
+- HTML/CSS/JS + Python（RAG + Agent）
+- LangChain + DeepSeek（AI Agent）
 - localStorage 持久化
 - TF-IDF 语义检索（RAG）
 - AI 辅助开发（代码生成 + 图标生成 + 调试修复）
